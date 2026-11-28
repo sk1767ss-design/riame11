@@ -1,0 +1,1282 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>샤덴프로이데</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Pirata+One&family=Noto+Serif+KR:wght@400;600;700;900&family=Cormorant+Garamond:wght@600;700&display=swap">
+<style>
+/* 레이아웃: 양피지 룰북 한 장 안에 점수 탑(왼쪽)과 테이블(오른쪽). 좁은 화면에서는 한 열로 쌓고 점수 탑은 접이식 */
+:root {
+  --paper: #d9c8a0;
+  --paper-2: #cdb988;
+  --paper-hi: #e8dcc0;
+  --ink: #1b1410;
+  --ink-soft: #4a3b2c;
+  --blood: #a3141b;
+  --blood-dk: #6d0b10;
+  --slate: #393b3e;
+  --slate-2: #2a2c2f;
+  --slate-ink: #ece3cf;
+  --gold: #e8b64a;
+  --ring: #fffdf2;
+  --f-logo: 'UnifrakturCook', 'Pirata One', 'Noto Serif KR', serif;
+  --f-head: 'Pirata One', 'Noto Serif KR', serif;
+  --f-body: 'Noto Serif KR', 'Nanum Myeongjo', 'Batang', serif;
+  --f-num: 'Cormorant Garamond', 'Noto Serif KR', serif;
+  --noise: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .08 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --noise-dark: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --rough: polygon(0.6% 1%, 12% 0, 31% 1.2%, 55% 0, 78% 1%, 99% 0.4%, 100% 18%, 99% 46%, 100% 74%, 99.2% 99%, 80% 100%, 58% 98.8%, 33% 100%, 9% 99%, 0 97%, 1% 70%, 0 44%, 1% 20%);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background-color: var(--paper);
+  background-image: var(--noise),
+    radial-gradient(ellipse at 15% 0%, #efe3c4 0%, transparent 55%),
+    radial-gradient(ellipse at 90% 40%, #c3ad7a 0%, transparent 60%),
+    radial-gradient(ellipse at 10% 95%, #b89c68 0%, transparent 50%);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 15px;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+  min-height: 100%;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--blood); outline-offset: 2px; }
+h1, h2, h3, h4, p, ul, ol { margin: 0; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* ---------- 상단 ---------- */
+.mast { max-width: 1240px; margin: 0 auto; padding-block: 14px 8px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: space-between; }
+.logo { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; min-width: 0; }
+.logo .name { font-family: var(--f-logo); font-size: clamp(34px, 6vw, 52px); line-height: 1; letter-spacing: .5px; text-shadow: 1px 1px 0 rgba(0,0,0,.25); }
+.logo .ko { font-weight: 700; font-size: 15px; color: var(--ink-soft); }
+.logo sup { font-size: 9px; }
+.tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.btn { background: var(--ink); color: var(--paper-hi); border: 0; padding: 9px 16px; font-weight: 700; letter-spacing: .02em; clip-path: var(--rough); min-height: 40px; }
+.btn:hover { background: #3a1210; }
+.btn.red { background: var(--blood); color: #fff3e6; }
+.btn.red:hover { background: var(--blood-dk); }
+.btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); clip-path: none; }
+.btn.ghost:hover { background: rgba(0,0,0,.08); }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+.seg { display: inline-flex; box-shadow: inset 0 0 0 2px var(--ink); }
+.seg button { background: transparent; border: 0; padding: 7px 12px; min-height: 36px; font-size: 13px; font-weight: 600; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper-hi); }
+.sel { font-size: 12px; color: var(--ink-soft); display: flex; align-items: center; gap: 6px; }
+
+main { max-width: 1240px; margin: 0 auto; padding-bottom: 90px; }
+
+/* ---------- 시작 화면 ---------- */
+.setup { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 26px; align-items: start; padding-top: 10px; }
+.sheet { position: relative; background: var(--paper-hi); background-image: var(--noise); padding: 22px 22px 26px; box-shadow: 0 0 0 6px var(--ink), 0 10px 30px rgba(0,0,0,.3); }
+.sheet::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 55%, rgba(80,40,10,.28)); }
+.def { font-size: 15px; }
+.def .ipa { font-weight: 700; }
+.twist { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 6px; }
+.twist li { padding-left: 24px; position: relative; }
+.twist li::before { content: "✦"; position: absolute; left: 2px; top: 0; color: var(--blood); }
+.h-rule { font-family: var(--f-head); font-weight: 400; font-size: 30px; line-height: 1.1; letter-spacing: .02em; margin: 6px 0 8px; text-shadow: 1px 1px 0 rgba(0,0,0,.2); }
+.h-rule small { font-family: var(--f-body); font-size: 13px; color: var(--ink-soft); margin-left: 8px; font-weight: 600; letter-spacing: 0; }
+.pc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 10px 0 16px; }
+.pc button { background: var(--slate); color: var(--slate-ink); border: 0; padding: 12px 8px 12px; text-align: center; clip-path: var(--rough); background-image: var(--noise-dark); min-height: 92px; }
+.pc button b { display: block; font-family: var(--f-head); font-size: 34px; font-weight: 400; line-height: 1; }
+.pc button span { display: block; font-size: 12px; line-height: 1.35; opacity: .85; margin-top: 4px; }
+.pc button[aria-pressed="true"] { background-color: var(--blood); color: #fff; }
+.field { display: grid; gap: 6px; margin-bottom: 14px; }
+.field label, .field .lbl { font-weight: 700; font-size: 14px; }
+.field input[type=text] { font: inherit; padding: 10px 12px; border: 2px solid var(--ink); background: #f3ead2; width: 100%; max-width: 260px; }
+.lvl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.lvl button { border: 2px solid var(--ink); background: transparent; padding: 8px 6px; font-weight: 700; min-height: 48px; }
+.lvl button small { display: block; font-weight: 400; font-size: 11px; color: var(--ink-soft); }
+.lvl button[aria-pressed="true"] { background: var(--ink); color: var(--paper-hi); }
+.lvl button[aria-pressed="true"] small { color: #cbb995; }
+.seatprev { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 18px; }
+.seatprev .chip { display: inline-flex; gap: 6px; align-items: center; padding: 4px 10px 4px 6px; background: rgba(0,0,0,.08); font-size: 13px; }
+
+/* ---------- 슬레이트 패널 (룰북의 회색 예시 상자) ---------- */
+.slate { position: relative; background: var(--slate); background-image: var(--noise-dark); color: var(--slate-ink); padding: 14px 16px; clip-path: var(--rough); }
+.slate h3, .slate h4 { font-weight: 700; text-align: center; font-size: 15px; margin-bottom: 4px; }
+
+/* ---------- 게임 화면 ---------- */
+.game { display: grid; grid-template-columns: 262px minmax(0, 1fr); gap: 18px; align-items: start; }
+.side { position: sticky; top: 10px; display: grid; gap: 12px; }
+.towerbox { background: var(--slate); background-image: var(--noise-dark); padding: 10px 10px 12px; clip-path: var(--rough); color: var(--slate-ink); }
+.towerbox > summary { list-style: none; cursor: pointer; font-weight: 700; display: flex; justify-content: space-between; align-items: center; padding: 2px 4px 8px; }
+.towerbox > summary::-webkit-details-marker { display: none; }
+.towerbox > summary::after { content: "접기 ▴"; font-size: 12px; font-weight: 400; opacity: .8; }
+.towerbox:not([open]) > summary::after { content: "펼치기 ▾"; }
+.tower { position: relative; width: min(100%, 236px); margin: 0 auto; aspect-ratio: 5 / 9; background: linear-gradient(90deg, #d9861f, #f3b13b 35%, #f3b13b 65%, #d9861f); padding: 0; }
+.tower::before { content: ""; position: absolute; left: 0; right: 0; top: -9px; height: 10px; background: repeating-linear-gradient(90deg, #3d1311 0 11%, transparent 11% 20%); }
+.tgrid { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(9, 1fr); background: #55191a; background-image: var(--noise-dark); box-shadow: inset 0 0 0 3px #240a0a; }
+.tc { display: grid; place-items: center; font-family: var(--f-num); font-weight: 700; font-size: clamp(11px, 3.6vw, 15px); color: #b9694a; box-shadow: inset 0 0 0 1.5px #2e0d0d; background: linear-gradient(160deg, #6d2121, #4a1516); }
+.tc.m5 { color: #f4d58f; background: linear-gradient(160deg, #7e2a1f, #561a18); }
+.tc.m40 { color: #fff0b8; background: linear-gradient(160deg, #9a2b20, #66191a); font-size: clamp(13px, 4vw, 17px); }
+.tc.start { background: linear-gradient(160deg, #35302b, #1f1c19); color: #d6c8a8; font-size: clamp(9px, 2.6vw, 11px); line-height: 1.15; text-align: center; font-family: var(--f-body); font-weight: 700; }
+.tc.pit { grid-column: 1 / 4; background: repeating-linear-gradient(135deg, #1a1210 0 8px, #241816 8px 16px); color: #e2a894; font-family: var(--f-body); font-weight: 700; font-size: clamp(9px, 2.6vw, 11px); text-align: center; box-shadow: inset 0 0 0 1.5px #000; }
+.tc.gap { grid-column: 4; background: transparent; box-shadow: none; }
+.mk-layer { position: absolute; inset: 0; pointer-events: none; }
+.mk { position: absolute; left: 0; top: 0; width: 20%; height: calc(100% / 9); transition: transform .14s ease-out; will-change: transform; display: grid; place-items: center; }
+.mk.ghost { transition: transform .55s cubic-bezier(.3,.7,.2,1), opacity .3s; }
+.pawn { width: 100%; height: 100%; display: grid; place-items: center; transition: transform .14s; }
+.pawn svg { width: 74%; height: 74%; overflow: visible; filter: drop-shadow(0 1.5px 0 rgba(0,0,0,.55)); }
+.mk.ghost .pawn svg { opacity: .55; }
+.mk.ghost .pawn svg .body { stroke-dasharray: 3 2.5; fill-opacity: .35; }
+.mk.fell .pawn { animation: fall .9s ease-in forwards; }
+@keyframes fall { 0% { transform: translateY(-60px) rotate(0); } 70% { transform: translateY(0) rotate(160deg); } 100% { transform: translateY(0) rotate(180deg); } }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 11.5px; margin-top: 10px; line-height: 1.35; }
+.legend i { display: inline-block; width: 14px; height: 14px; border-radius: 50%; vertical-align: -3px; margin-right: 4px; }
+.legend .solid { background: #d8c23a; box-shadow: 0 0 0 2px #fff; }
+.legend .dash { border: 2px dashed #d8c23a; }
+
+/* 점수 현황 */
+.board { display: grid; gap: 6px; }
+.prow { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 6px 8px; background: rgba(255,255,255,.07); font-size: 13px; }
+.prow .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
+.prow .sc { font-family: var(--f-num); font-weight: 700; font-size: 20px; line-height: 1; text-align: right; font-variant-numeric: tabular-nums; }
+.prow .sc small { display: block; font-family: var(--f-body); font-size: 10.5px; font-weight: 600; opacity: .85; margin-top: 2px; }
+.prow.danger .sc { color: #ff9b86; }
+.prow.out { opacity: .7; }
+.tokdot { width: 22px; height: 22px; display: grid; place-items: center; }
+.tokdot svg { width: 100%; height: 100%; }
+
+/* 테이블 */
+.table { display: grid; gap: 14px; min-width: 0; }
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 14px; }
+.bar .rinfo { font-family: var(--f-head); font-size: 24px; line-height: 1; }
+.bar .rinfo small { font-family: var(--f-body); font-size: 13px; color: var(--ink-soft); margin-left: 8px; }
+.opps { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+.seat { background: rgba(255, 252, 240, .55); box-shadow: inset 0 0 0 2px rgba(27,20,16,.75); padding: 8px 10px 10px; display: grid; gap: 6px; min-width: 0; align-content: start; }
+.seat.turn { box-shadow: inset 0 0 0 3px var(--blood); background: rgba(255, 236, 200, .8); }
+.seat.me { background: rgba(255, 252, 240, .72); }
+.seat-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.seat-head b { font-size: 14px; min-width: 0; overflow-wrap: anywhere; }
+.tag { font-size: 11px; font-weight: 700; padding: 1px 7px; background: var(--ink); color: var(--paper-hi); letter-spacing: .03em; }
+.tag.lead { background: var(--blood); }
+.tag.think { background: transparent; color: var(--blood); box-shadow: inset 0 0 0 1.5px var(--blood); animation: blink 1s infinite; }
+@keyframes blink { 50% { opacity: .45; } }
+.seat-meta { font-size: 12px; color: var(--ink-soft); display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.backs { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+.area { display: flex; flex-wrap: wrap; gap: 3px; min-height: 40px; align-items: flex-start; padding: 4px; background: rgba(0,0,0,.09); }
+.area .none { font-size: 11.5px; color: var(--ink-soft); align-self: center; padding: 0 4px; }
+.area .sum { margin-left: auto; font-family: var(--f-num); font-weight: 700; font-size: 17px; align-self: center; padding-right: 2px; }
+
+.felt { position: relative; background: var(--slate); background-image: var(--noise-dark); color: var(--slate-ink); padding: 12px 14px 14px; clip-path: var(--rough); min-height: 250px; display: grid; gap: 8px; align-content: start; }
+.felt .state { text-align: center; font-size: 13.5px; min-height: 22px; }
+.felt .state b { color: #ffd98a; }
+.leadchip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; background: rgba(0,0,0,.35); font-weight: 700; font-size: 13px; }
+.leadchip svg { width: 16px; height: 16px; }
+.plays { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 14px; padding: 6px 0 2px; min-height: 120px; align-items: flex-start; }
+.play { display: grid; justify-items: center; gap: 5px; font-size: 12px; text-align: center; }
+.play .who { max-width: 96px; overflow-wrap: anywhere; line-height: 1.2; }
+.play.win .card::after { content: ""; position: absolute; inset: -9px -9px; border-radius: 50%; border: 3px solid var(--ring); box-shadow: 0 0 12px rgba(255,255,255,.6); animation: ringin .45s ease-out; pointer-events: none; }
+@keyframes ringin { from { transform: scale(1.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.play.enter { animation: drop .32s ease-out; }
+@keyframes drop { from { transform: translateY(-26px) rotate(-6deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.explain { background: rgba(0,0,0,.28); padding: 8px 12px; font-size: 13.5px; line-height: 1.55; }
+.explain b { color: #ffd98a; }
+.hint { font-size: 13px; padding: 6px 12px; background: rgba(163,20,27,.18); color: #ffe4d4; text-align: center; }
+.sumtab { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.sumtab th, .sumtab td { padding: 5px 6px; text-align: left; border-bottom: 1px solid rgba(255,255,255,.15); vertical-align: middle; }
+.sumtab th { font-size: 12px; opacity: .8; }
+.sumtab td.r, .sumtab th.r { text-align: right; font-variant-numeric: tabular-nums; }
+.sumtab .cards { display: flex; gap: 2px; flex-wrap: wrap; }
+.nextbar { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+
+.myhand { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 6px 4px; justify-content: center; min-height: 98px; }
+.cbtn { background: none; border: 0; padding: 0; position: relative; transition: transform .12s; }
+.cbtn:not([disabled]):hover, .cbtn:not([disabled]):focus-visible { transform: translateY(-9px); }
+.cbtn[disabled] { cursor: not-allowed; }
+.cbtn.dim .card { filter: grayscale(.7) brightness(.62); }
+.cbtn.can .card { box-shadow: 0 0 0 2px #ffe8a8, 0 6px 14px rgba(0,0,0,.5); }
+.cbtn.leave { animation: leave .25s ease-in forwards; }
+@keyframes leave { to { transform: translateY(-40px) scale(.9); opacity: 0; } }
+.logbox { font-size: 12.5px; }
+.logbox summary { cursor: pointer; font-weight: 700; padding: 4px 0; }
+.logbox ol { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 3px; color: var(--ink-soft); max-height: 220px; overflow: auto; }
+
+/* ---------- 카드 ---------- */
+.card { --cw: 62px; position: relative; display: block; width: var(--cw); aspect-ratio: 5 / 7; background: #120d0c; border-radius: calc(var(--cw) * .09); font-size: calc(var(--cw) * .36); line-height: 1; box-shadow: 0 2px 4px rgba(0,0,0,.45); overflow: visible; user-select: none; -webkit-user-select: none; text-align: left; }
+.card .paint { position: absolute; inset: 4.5%; clip-path: polygon(3% 4%, 18% 0, 38% 3%, 60% 0, 82% 3%, 100% 1%, 98% 22%, 100% 44%, 97% 68%, 100% 92%, 78% 100%, 54% 97%, 30% 100%, 8% 98%, 0 94%, 2% 70%, 0 46%, 3% 22%); background: var(--p1); background-image: radial-gradient(circle at 78% 82%, var(--p2) 0 36%, transparent 62%), radial-gradient(circle at 12% 30%, var(--p3) 0 18%, transparent 50%), var(--noise-dark); }
+.card .n { position: absolute; font-family: var(--f-num); font-weight: 700; color: var(--nc); text-shadow: 0 1px 0 rgba(0,0,0,.7); line-height: .9; font-size: 1em; }
+.card .n.tl { left: 11%; top: 6%; }
+.card .n.br { right: 11%; bottom: 6%; transform: rotate(180deg); }
+.card .ic { position: absolute; width: 24%; color: var(--nc); }
+.card .ic svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 1px 0 rgba(0,0,0,.6)); }
+.card .ic.tl { left: 12%; top: 28%; }
+.card .ic.br { right: 12%; bottom: 28%; transform: rotate(180deg); }
+.card .fig { position: absolute; left: 22%; right: 12%; bottom: 7%; width: 60%; height: 62%; opacity: .55; }
+.card.s0 { --p1: #7b0b11; --p2: #c4161e; --p3: #2a2f86; --nc: #ff4b4b; }
+.card.s1 { --p1: #1c3f98; --p2: #3b82e6; --p3: #5a1530; --nc: #86c0ff; }
+.card.s2 { --p1: #a85d0c; --p2: #f0a521; --p3: #5a2d0a; --nc: #ffd451; }
+.card.s3 { --p1: #1d6a22; --p2: #55bb3c; --p3: #8a5a12; --nc: #98f06c; }
+.card.jester { --p1: #2f3744; --p2: #475163; --p3: #6a3d8a; --nc: #ffffff; }
+.card.jester .fig { opacity: 1; }
+.card.back .paint { background-image: radial-gradient(circle at 70% 70%, #6d0b10 0 30%, transparent 55%), radial-gradient(circle at 25% 25%, #3a0808 0 20%, transparent 50%), var(--noise-dark); background-color: #1f1414; }
+.card.back .claw { position: absolute; inset: 12%; width: 76%; height: 76%; opacity: .95; }
+.c-xs { --cw: 27px; } .c-sm { --cw: 36px; } .c-md { --cw: 58px; } .c-lg { --cw: 76px; }
+.c-xs .ic, .c-xs .fig, .c-xs .n.br, .c-sm .fig { display: none; }
+.c-xs .n { font-size: .98em; }
+.c-xs .n.tl { left: 9%; top: 10%; }
+.c-sm .n { font-size: .9em; }
+.card.gone { animation: gone 1.7s ease-in forwards; }
+.card.gone::before { content: ""; position: absolute; inset: 0; z-index: 3; background: linear-gradient(45deg, transparent 46%, #fff 46% 54%, transparent 54%), linear-gradient(-45deg, transparent 46%, #fff 46% 54%, transparent 54%); filter: drop-shadow(0 0 2px #000); }
+@keyframes gone { 0%, 55% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(.4) translateY(-8px); } }
+.card.fresh { animation: pop .5s ease-out; }
+@keyframes pop { 0% { transform: scale(.4) translateY(-20px); opacity: 0; } 70% { transform: scale(1.14); } 100% { transform: none; opacity: 1; } }
+
+/* ---------- 참조 서랍 ---------- */
+.veil { position: fixed; inset: 0; background: rgba(10,6,4,.55); z-index: 40; }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(560px, 100vw); z-index: 41; background: var(--paper-hi); background-image: var(--noise); box-shadow: -8px 0 30px rgba(0,0,0,.5); display: grid; grid-template-rows: auto auto minmax(0, 1fr); transform: translateX(0); transition: transform .22s ease-out; }
+.drawer[hidden] { display: none !important; }
+.dhead { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 16px 6px; padding-top: calc(12px + env(safe-area-inset-top, 0px)); }
+.dhead h2 { font-family: var(--f-head); font-weight: 400; font-size: 30px; }
+.tabs { display: flex; gap: 2px; overflow-x: auto; padding: 0 12px 0; border-bottom: 3px solid var(--ink); scrollbar-width: thin; }
+.tabs button { flex: none; background: transparent; border: 0; padding: 9px 13px; font-weight: 700; font-size: 13.5px; color: var(--ink-soft); min-height: 42px; }
+.tabs button[aria-selected="true"] { background: var(--ink); color: var(--paper-hi); }
+.dbody { overflow-y: auto; padding: 16px 18px calc(30px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 14px; align-content: start; }
+.dbody h3 { font-family: var(--f-head); font-weight: 400; font-size: 27px; line-height: 1.1; margin-top: 6px; }
+.dbody h3 small { font-family: var(--f-body); font-size: 12.5px; color: var(--ink-soft); margin-left: 6px; font-weight: 600; }
+.dbody p, .dbody li { font-size: 14.5px; }
+.dbody ul, .dbody ol { padding-left: 20px; display: grid; gap: 5px; }
+.dbody ul.star { list-style: none; padding-left: 0; }
+.dbody ul.star li { position: relative; padding-left: 22px; }
+.dbody ul.star li::before { content: "✦"; position: absolute; left: 0; color: var(--blood); }
+.note { background: rgba(163,20,27,.1); box-shadow: inset 3px 0 0 var(--blood); padding: 8px 12px; font-size: 13.5px !important; }
+.note b { color: var(--blood-dk); }
+.ex { display: grid; gap: 10px; }
+.ex .cards { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; padding: 6px 0; }
+.ex .cwrap { display: grid; justify-items: center; gap: 6px; font-weight: 700; font-size: 14px; }
+.ex .cwrap.win .card::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; border: 3px solid var(--ring); box-shadow: 0 0 10px rgba(255,255,255,.5); }
+.ex .res { font-size: 13px; background: rgba(0,0,0,.3); padding: 6px 10px; }
+.ex .res b { color: #ffd98a; }
+.jgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.jcard { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; }
+.gl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.gl th, .gl td { text-align: left; padding: 6px 8px; border-bottom: 1px solid rgba(27,20,16,.25); vertical-align: top; }
+.gl th { font-size: 12px; color: var(--ink-soft); }
+.plan { width: 100%; border-collapse: collapse; font-size: 14px; text-align: center; }
+.plan th, .plan td { padding: 7px 8px; border: 1.5px solid var(--ink); }
+.plan th { background: var(--ink); color: var(--paper-hi); }
+
+/* ---------- 결과 모달 ---------- */
+.modal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 18px; background: rgba(10,6,4,.7); overflow-y: auto; }
+.modal[hidden] { display: none !important; }
+.modal .sheet { width: min(560px, 100%); text-align: center; }
+.modal h2 { font-family: var(--f-head); font-weight: 400; font-size: 38px; line-height: 1.1; }
+.modal .final { display: grid; gap: 6px; margin: 14px 0; text-align: left; }
+.modal .final .prow { background: rgba(0,0,0,.1); color: var(--ink); }
+.modal .final .prow .sc { color: var(--ink); }
+.modal .final .prow.win { background: rgba(163,20,27,.25); box-shadow: inset 0 0 0 2px var(--blood); }
+
+/* ---------- 바닥 피 ---------- */
+.gore { position: fixed; left: 0; right: 0; bottom: 0; height: 46px; z-index: 0; pointer-events: none; background: linear-gradient(#a3141b, #6d0b10); clip-path: polygon(0 40%, 4% 22%, 9% 45%, 14% 18%, 21% 40%, 27% 12%, 33% 38%, 40% 20%, 47% 44%, 55% 16%, 62% 38%, 70% 14%, 77% 42%, 84% 20%, 91% 40%, 96% 16%, 100% 36%, 100% 100%, 0 100%); }
+.mast, main { position: relative; z-index: 1; }
+
+@media (max-width: 880px) {
+  .setup { grid-template-columns: minmax(0, 1fr); }
+  .game { grid-template-columns: minmax(0, 1fr); }
+  .side { position: static; }
+  .side > .slate { display: none; }
+  .c-md { --cw: 52px; }
+}
+@media (max-width: 480px) {
+  .c-md { --cw: 46px; }
+  .myhand { gap: 5px; }
+  .opps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .h-rule { font-size: 27px; }
+  .sheet { padding: 18px 16px 22px; }
+  .plays { gap: 8px 8px; }
+  .sumtab { font-size: 12.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+.mk.falling { transition: transform .85s cubic-bezier(.5, 0, 1, .6); }
+
+</style>
+<div class="gore" aria-hidden="true"></div>
+<header class="mast">
+  <div class="logo"><span class="name">Schadenfreude</span><span class="ko">샤덴프로이데 · 한글판 · AI 대전</span></div>
+  <div class="tools">
+    <button class="btn ghost" id="open-ref-h" type="button">규칙서 · 광대 카드</button>
+    <button class="btn" id="new-game" type="button" hidden>새 게임</button>
+  </div>
+</header>
+<main id="app"></main>
+<div class="veil" id="veil" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-label="규칙서">
+  <div class="dhead"><h2>Rulebook · 규칙서</h2><button class="btn" id="close-ref" type="button">닫기</button></div>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="dbody" id="dbody"></div>
+</aside>
+<div class="modal" id="over" hidden></div>
+<script>
+/* 샤덴프로이데 게임 엔진 (규칙 + AI). 카드는 정수 id 0..49.
+   id 0..47 = 무늬(0..3) x 값 12종 / 48 = 광대 0 / 49 = 광대 10 */
+var Engine = (function () {
+  'use strict';
+
+  var VALS = [-3, -2, -1, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+  // 무늬 번호: 0 빨강(도끼) 1 파랑(검) 2 노랑(물약) 3 초록(투구)
+  var JESTER0 = 48, JESTER10 = 49;
+
+  function suitOf(id) { return id >= 48 ? 4 : (id / 12) | 0; }
+  function valOf(id) { return id === 48 ? 0 : id === 49 ? 10 : VALS[id % 12]; }
+  function isJester(id) { return id >= 48; }
+
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function shuffle(arr, rng) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(rng() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+
+  /* 인원수별 덱: 3인은 각 무늬의 -2, -1, 9 제거 (38장). 4·5인은 50장. */
+  function buildDeck(n) {
+    var deck = [];
+    for (var id = 0; id < 50; id++) {
+      if (n === 3 && id < 48) {
+        var v = valOf(id);
+        if (v === -2 || v === -1 || v === 9) continue;
+      }
+      deck.push(id);
+    }
+    return deck;
+  }
+
+  function handSize(n) { return n === 5 ? 10 : 12; }
+
+  function deal(n, rng) {
+    var deck = shuffle(buildDeck(n), rng);
+    var size = handSize(n);
+    var hands = [];
+    for (var p = 0; p < n; p++) hands.push(deck.slice(p * size, (p + 1) * size));
+    var aside = deck.slice(n * size);
+    return { hands: hands, aside: aside, deckSize: deck.length };
+  }
+
+  /* 낼 수 있는 카드. leadSuit이 null이면(선이 광대를 낸 경우 포함) 아무 카드나 가능.
+     리드 무늬 카드가 손에 있으면 그 무늬 카드 또는 광대만 가능. */
+  function legalPlays(hand, leadSuit) {
+    if (leadSuit === null || leadSuit === undefined) return hand.slice();
+    var has = false;
+    for (var i = 0; i < hand.length; i++) {
+      if (hand[i] < 48 && suitOf(hand[i]) === leadSuit) { has = true; break; }
+    }
+    if (!has) return hand.slice();
+    return hand.filter(function (c) { return c >= 48 || suitOf(c) === leadSuit; });
+  }
+
+  /* 카드를 낸 뒤의 리드 무늬: 아직 정해지지 않았고 일반 카드가 나오면 그 무늬가 리드 무늬 */
+  function leadSuitAfter(leadSuit, card) {
+    if (leadSuit === null || leadSuit === undefined) return card < 48 ? suitOf(card) : null;
+    return leadSuit;
+  }
+
+  /* 트릭 판정. plays: [{p, c}] (낸 순서). 리드 무늬 카드(광대 포함) 중 두 번째로 높은 카드가 승리.
+     리드 무늬 카드가 1장뿐이면 그 카드가 승리. 승자는 자기 카드 + 리드 무늬를 따르지 않은 일반 카드를 가져감. */
+  function resolveTrick(plays, leadSuit) {
+    if (leadSuit === null || leadSuit === undefined) {
+      for (var k = 0; k < plays.length; k++) if (plays[k].c < 48) { leadSuit = suitOf(plays[k].c); break; }
+    }
+    var lead = plays.filter(function (x) { return x.c >= 48 || suitOf(x.c) === leadSuit; });
+    lead.sort(function (a, b) { return valOf(b.c) - valOf(a.c); });
+    var win = lead.length === 1 ? lead[0] : lead[1];
+    var taken = [win.c];
+    var discarded = [];
+    plays.forEach(function (x) {
+      if (x === win) return;
+      if (x.c < 48 && suitOf(x.c) !== leadSuit) taken.push(x.c);
+      else discarded.push(x.c);
+    });
+    return { winner: win.p, winCard: win.c, taken: taken, discarded: discarded, leadSuit: leadSuit };
+  }
+
+  /* 점수 영역에 카드 추가 + 같은 숫자 제거.
+     같은 숫자는 2장씩 짝지어 사라지고, 홀수 장이면 1장이 남음(영역에는 같은 숫자가 2장 이상 있을 수 없음). */
+  function addToArea(area, cards) {
+    var all = area.concat(cards);
+    var groups = {};
+    all.forEach(function (c) { var v = valOf(c); (groups[v] = groups[v] || []).push(c); });
+    var keep = [], removed = [];
+    Object.keys(groups).forEach(function (v) {
+      var g = groups[v];
+      if (g.length % 2 === 0) { removed = removed.concat(g); }
+      else {
+        // 이미 영역에 있던 카드를 우선 남김
+        var inArea = g.filter(function (c) { return area.indexOf(c) !== -1; });
+        var keeper = inArea.length ? inArea[0] : g[0];
+        keep.push(keeper);
+        g.forEach(function (c) { if (c !== keeper) removed.push(c); });
+      }
+    });
+    keep.sort(function (a, b) { return valOf(a) - valOf(b); });
+    return { area: keep, removed: removed };
+  }
+
+  function areaSum(area) {
+    var s = 0; for (var i = 0; i < area.length; i++) s += valOf(area[i]); return s;
+  }
+
+  /* 라운드 종료 점수 이동: 마커는 0 아래로 내려가지 않음 */
+  function applyRoundScore(marker, sum) { return Math.max(0, marker + sum); }
+
+  /* 다음 라운드 선: 가장 낮은 점수. 최저 점수가 동점이면 무시하고 그다음 낮은 점수 플레이어.
+     (유일한 점수가 없으면 최저 점수자 중 무작위 — 전원 동점이면 전체 중 무작위) */
+  function nextLeader(scores, rng) {
+    var distinct = scores.slice().sort(function (a, b) { return a - b; })
+      .filter(function (v, i, a) { return i === 0 || a[i - 1] !== v; });
+    for (var i = 0; i < distinct.length; i++) {
+      var who = [];
+      scores.forEach(function (s, p) { if (s === distinct[i]) who.push(p); });
+      if (who.length === 1) return who[0];
+    }
+    var low = [];
+    scores.forEach(function (s, p) { if (s === distinct[0]) low.push(p); });
+    return low[Math.floor(rng() * low.length)];
+  }
+
+  /* 게임 종료 판정 */
+  function finalResult(scores) {
+    var fallen = [], alive = [];
+    scores.forEach(function (s, p) { (s > 40 ? fallen : alive).push(p); });
+    if (!fallen.length) return { over: false, winners: [], fallen: [], tieEliminated: [], mode: 'none' };
+    if (!alive.length) {
+      var mx = Math.max.apply(null, scores);
+      var w = []; scores.forEach(function (s, p) { if (s === mx) w.push(p); });
+      return { over: true, winners: w, fallen: fallen, tieEliminated: [], mode: 'allFell' };
+    }
+    var pool = alive.slice(), tieEl = [];
+    while (pool.length) {
+      var best = Math.max.apply(null, pool.map(function (p) { return scores[p]; }));
+      var top = pool.filter(function (p) { return scores[p] === best; });
+      if (top.length === 1) return { over: true, winners: top, fallen: fallen, tieEliminated: tieEl, mode: tieEl.length ? 'tie' : 'normal' };
+      tieEl = tieEl.concat(top);
+      pool = pool.filter(function (p) { return top.indexOf(p) === -1; });
+    }
+    return { over: true, winners: [], fallen: fallen, tieEliminated: tieEl, mode: 'nobody' };
+  }
+
+  /* ------------------------------ AI ------------------------------ */
+
+  function updateVoids(voids, p, card, leadSuitBefore) {
+    if (leadSuitBefore !== null && leadSuitBefore !== undefined && card < 48 && suitOf(card) !== leadSuitBefore) {
+      voids[p][leadSuitBefore] = true;
+    }
+  }
+
+  function sampleHands(view, rng) {
+    var n = view.n, deck = buildDeck(n), seen = {};
+    view.hand.forEach(function (c) { seen[c] = 1; });
+    view.playedIds.forEach(function (c) { seen[c] = 1; });
+    var pool = deck.filter(function (c) { return !seen[c]; });
+    for (var attempt = 0; attempt < 12; attempt++) {
+      shuffle(pool, rng);
+      var left = pool.slice(), hands = [], ok = true;
+      var order = [];
+      for (var p = 0; p < n; p++) if (p !== view.me) order.push(p);
+      // 제약이 많은 플레이어(보이드가 많은 쪽)부터 채움
+      order.sort(function (a, b) { return countVoids(view.voids[b]) - countVoids(view.voids[a]); });
+      var hh = {};
+      for (var oi = 0; oi < order.length && ok; oi++) {
+        var q = order[oi], need = view.handCounts[q], mine = [];
+        for (var i = 0; i < left.length && mine.length < need; ) {
+          var c = left[i];
+          if (c < 48 && view.voids[q][suitOf(c)]) { i++; continue; }
+          mine.push(c); left.splice(i, 1);
+        }
+        if (mine.length < need) ok = false;
+        hh[q] = mine;
+      }
+      if (ok) {
+        for (var p2 = 0; p2 < n; p2++) hands.push(p2 === view.me ? view.hand.slice() : hh[p2]);
+        return hands;
+      }
+    }
+    // 제약을 만족하지 못하면 무시하고 무작위 배분
+    shuffle(pool, rng);
+    var h2 = [], idx = 0;
+    for (var p3 = 0; p3 < n; p3++) {
+      if (p3 === view.me) { h2.push(view.hand.slice()); continue; }
+      h2.push(pool.slice(idx, idx + view.handCounts[p3])); idx += view.handCounts[p3];
+    }
+    return h2;
+  }
+  function countVoids(v) { var k = 0; for (var s = 0; s < 4; s++) if (v[s]) k++; return k; }
+
+  function cloneSim(s) {
+    return {
+      n: s.n,
+      hands: s.hands.map(function (h) { return h.slice(); }),
+      areas: s.areas.map(function (a) { return a.slice(); }),
+      plays: s.plays.map(function (x) { return { p: x.p, c: x.c }; }),
+      leadSuit: s.leadSuit, turn: s.turn
+    };
+  }
+
+  function simPlay(s, c) {
+    var h = s.hands[s.turn], i = h.indexOf(c);
+    h.splice(i, 1);
+    s.plays.push({ p: s.turn, c: c });
+    s.leadSuit = leadSuitAfter(s.leadSuit, c);
+    if (s.plays.length === s.n) {
+      var r = resolveTrick(s.plays, s.leadSuit);
+      s.areas[r.winner] = addToArea(s.areas[r.winner], r.taken).area;
+      s.plays = []; s.leadSuit = null; s.turn = r.winner;
+    } else {
+      s.turn = (s.turn + 1) % s.n;
+    }
+  }
+
+  function rolloutRound(s, rng) {
+    for (;;) {
+      var h = s.hands[s.turn];
+      if (!h.length) {
+        var any = false;
+        for (var p = 0; p < s.n; p++) if (s.hands[p].length) { any = true; break; }
+        if (!any) return;
+      }
+      var legal = legalPlays(h, s.leadSuit);
+      simPlay(s, legal[Math.floor(rng() * legal.length)]);
+    }
+  }
+
+  /* 라운드 종료 시점의 상황을 AI 관점에서 평가 */
+  function utility(me, finalScores) {
+    var res = finalResult(finalScores);
+    if (res.over) {
+      if (res.winners.indexOf(me) !== -1) return 100 / res.winners.length;
+      return finalScores[me] > 40 ? -40 - (finalScores[me] - 40) : -25;
+    }
+    var s = finalScores[me], mx = 0, sum = 0, cnt = 0;
+    for (var p = 0; p < finalScores.length; p++) {
+      if (p === me) continue;
+      sum += finalScores[p]; cnt++;
+      if (finalScores[p] > mx) mx = finalScores[p];
+    }
+    var risk = s > 30 ? Math.pow(s - 30, 1.6) * 0.9 : 0;
+    return s * 0.7 - 0.35 * (sum / cnt) - 0.25 * mx - risk;
+  }
+
+  var LEVELS = { easy: 0, normal: 24, hard: 90 };
+
+  /* view: { n, me, hand, leadSuit, plays:[{p,c}], playedIds:[], voids:[{0..3:bool}], handCounts:[],
+             areas:[[]], markers:[] }  (handCounts는 현재 트릭에 이미 낸 카드를 제외한 남은 장수) */
+  function chooseCard(view, level, rng) {
+    var legal = legalPlays(view.hand, view.leadSuit);
+    if (legal.length === 1) return legal[0];
+    var samples = LEVELS[level];
+    if (!samples) {
+      // 쉬움: 대부분 무작위, 가끔 낮은 숫자 선호
+      return legal[Math.floor(rng() * legal.length)];
+    }
+    var totals = legal.map(function () { return 0; });
+    for (var k = 0; k < samples; k++) {
+      var hands = sampleHands(view, rng);
+      var base = {
+        n: view.n, hands: hands,
+        areas: view.areas.map(function (a) { return a.slice(); }),
+        plays: view.plays.map(function (x) { return { p: x.p, c: x.c }; }),
+        leadSuit: view.leadSuit, turn: view.me
+      };
+      for (var i = 0; i < legal.length; i++) {
+        var s = cloneSim(base);
+        simPlay(s, legal[i]);
+        rolloutRound(s, rng);
+        var fin = [];
+        for (var p = 0; p < view.n; p++) fin.push(applyRoundScore(view.markers[p], areaSum(s.areas[p])));
+        totals[i] += utility(view.me, fin);
+      }
+    }
+    var bi = 0;
+    for (var j = 1; j < legal.length; j++) if (totals[j] > totals[bi]) bi = j;
+    return legal[bi];
+  }
+
+  return {
+    VALS: VALS, JESTER0: JESTER0, JESTER10: JESTER10,
+    suitOf: suitOf, valOf: valOf, isJester: isJester,
+    mulberry32: mulberry32, shuffle: shuffle,
+    buildDeck: buildDeck, handSize: handSize, deal: deal,
+    legalPlays: legalPlays, leadSuitAfter: leadSuitAfter, resolveTrick: resolveTrick,
+    addToArea: addToArea, areaSum: areaSum, applyRoundScore: applyRoundScore,
+    nextLeader: nextLeader, finalResult: finalResult,
+    updateVoids: updateVoids, chooseCard: chooseCard
+  };
+})();
+if (typeof module !== 'undefined') module.exports = Engine;
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var E = Engine;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var ABORT = { abort: true };
+
+  /* ============ 기본 데이터 ============ */
+  var SUIT = [
+    { key: 'axe', name: '빨강', item: '도끼' },
+    { key: 'sword', name: '파랑', item: '검' },
+    { key: 'potion', name: '노랑', item: '물약' },
+    { key: 'helm', name: '초록', item: '투구' }
+  ];
+  var PCOL = ['#c0397a', '#e0792a', '#4f78c4', '#d9c23a', '#2fa57c'];
+  var AINAMES = ['모르간', '발데마르', '이졸데', '그림', '로렌초'];
+  var LEVELNAME = { easy: '쉬움', normal: '보통', hard: '어려움' };
+
+  var ICON = {
+    axe: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 2h2v20h-2z"/><path d="M12 4C7 2.5 3 5 2.5 10.5 6 9 9 9.3 11 11V5.5zM12 4c5-1.5 9 1 9.5 6.5C18 9 15 9.3 13 11V5.5z"/></svg>',
+    sword: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.2 3v10H9.8V4z"/><path d="M6 14h12v2.2H6z"/><path d="M10.9 16h2.2v5h-2.2z"/><circle cx="12" cy="22" r="1.6"/></svg>',
+    potion: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.5 2h5v2h-1v4.2c3.6 1.3 5.5 4.6 5.5 7.6 0 3.8-3 6.2-7 6.2s-7-2.4-7-6.2c0-3 1.9-6.300 5.500-7.600V4h-1z"/></svg>',
+    helm: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.500C7 2.500 3.800 6.200 3.800 11v9.500h5.500V16h5.400v4.500h5.500V11c0-4.800-3.200-8.500-8.200-8.500zM8 10.500h8v2.600H8z" fill-rule="evenodd"/></svg>',
+    jester: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M2.500 18L5 5.500l5 6.500L12 3l2 9 5-6.500L21.500 18z"/><circle cx="5" cy="4" r="1.700"/><circle cx="12" cy="1.800" r="1.700"/><circle cx="19" cy="4" r="1.700"/></svg>'
+  };
+  var FIG = '<svg class="fig" viewBox="0 0 60 80" aria-hidden="true"><path d="M30 6C20 6 15 16 18 26 13 36 9 52 7 78h46C51 52 47 36 42 26c3-10-2-20-12-20z" fill="#000" fill-opacity=".55"/><ellipse cx="30" cy="26" rx="8" ry="10" fill="#000" fill-opacity=".45"/><path d="M22 30c2 6 14 6 16 0" stroke="#fff" stroke-opacity=".35" fill="none"/></svg>';
+  var JFIG = '<svg class="fig" viewBox="0 0 60 80" aria-hidden="true"><path d="M30 10l8 12-8 12-8-12z" fill="#e0442e"/><path d="M30 34l9 14-9 14-9-14z" fill="#e8b61e"/><path d="M12 42l7 10-7 10-7-10z" fill="#3fa24a"/><path d="M48 42l7 10-7 10-7-10z" fill="#3a78d6"/><path d="M30 8c-14 2-16 24-22 62 8-18 14-30 22-30s14 12 22 30C46 32 44 10 30 8z" fill="#1a1d26" fill-opacity=".55"/></svg>';
+  var CLAW = '<svg class="claw" viewBox="0 0 60 80" aria-hidden="true"><path d="M12 70C6 50 10 30 28 14c-6 12-4 22 4 30 4-14 14-24 26-26-10 8-14 20-10 34-6-4-12-4-16 2 2 8-2 14-8 16-4-2-8-4-12 0z" fill="#b31018" fill-opacity=".85"/></svg>';
+
+  function suitName(s) { return SUIT[s].name; }
+  function cardName(id) { var s = E.suitOf(id); return (s === 4 ? '광대' : suitName(s)) + ' ' + E.valOf(id); }
+  function cardHTML(id, size, extra) {
+    var s = E.suitOf(id), v = E.valOf(id);
+    var face = s === 4 ? 'jester' : 's' + s;
+    var ic = s === 4 ? ICON.jester : ICON[SUIT[s].key];
+    return '<span class="card ' + face + ' c-' + (size || 'md') + ' ' + (extra || '') + '" data-id="' + id + '" title="' + cardName(id) + '"><i class="paint"></i>' +
+      '<b class="n tl">' + v + '</b><span class="ic tl">' + ic + '</span>' +
+      '<b class="n br">' + v + '</b><span class="ic br">' + ic + '</span>' + (s === 4 ? JFIG : FIG) + '</span>';
+  }
+  function backHTML(size) { return '<span class="card back c-' + (size || 'sm') + '"><i class="paint"></i>' + CLAW + '</span>'; }
+  function pawnSVG(color, label) {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="body" d="M12 2.500a4.200 4.200 0 0 1 2.700 7.400C17.200 11.300 18.800 14 18.800 17.500V21H5.200v-3.500c0-3.500 1.600-6.200 4.100-7.600A4.200 4.200 0 0 1 12 2.500z" fill="' + color + '" stroke="#fff" stroke-width="1.700" stroke-linejoin="round"/><text x="12" y="18.200" text-anchor="middle" font-size="8.500" font-weight="700" fill="#fff" stroke="#000" stroke-width=".5" paint-order="stroke" font-family="Noto Serif KR, serif">' + label + '</text></svg>';
+  }
+  function sortHand(h) { return h.slice().sort(function (a, b) { return (E.suitOf(a) * 100 + E.valOf(a)) - (E.suitOf(b) * 100 + E.valOf(b)); }); }
+  function jo(w, a, b) { var c = String(w).charCodeAt(String(w).length - 1); var has = c >= 0xAC00 && c <= 0xD7A3 && ((c - 0xAC00) % 28) !== 0; return w + (has ? a : b); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function cid(s, v) { return s * 12 + E.VALS.indexOf(v); }
+  function suitChip(s) { return '<span class="leadchip">' + ICON[SUIT[s].key].replace('<svg', '<svg style="color:' + ['#ff4b4b', '#86c0ff', '#ffd451', '#98f06c'][s] + '"') + SUIT[s].name + '</span>'; }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem('sf_' + k); localStorage.setItem('sf_' + k, v); } catch (e) { } return null; }
+
+  /* ============ 규칙 참조 내용 ============ */
+  function exampleBlock(title, desc, ids, extraHTML) {
+    var ls = null, plays = ids.map(function (c, i) { ls = E.leadSuitAfter(ls, c); return { p: i, c: c }; });
+    var r = E.resolveTrick(plays, ls), L = 'ABCD';
+    var cards = ids.map(function (c, i) { return '<div class="cwrap ' + (i === r.winner ? 'win' : '') + '">' + cardHTML(c, 'md') + '<span>' + L[i] + '</span></div>'; }).join('');
+    var takeTxt = r.taken.map(cardName).join(', ');
+    return '<div class="slate ex"><h4>' + title + '</h4><p style="font-size:13.5px">' + desc + '</p><div class="cards">' + cards + '</div>' +
+      '<div class="res">규칙 계산 결과: <b>' + L[r.winner] + '</b> 승리 · 획득 카드 <b>' + takeTxt + '</b>' + (r.discarded.length ? ' · 버림 ' + r.discarded.map(cardName).join(', ') : '') + (extraHTML || '') + '</div></div>';
+  }
+  function dupExample() {
+    var before = [cid(1, 6), cid(0, 9), cid(2, 7)], won = [cid(3, 3), cid(0, 7)];
+    var add = E.addToArea(before, won);
+    var b = before.map(function (c) { return cardHTML(c, 'sm'); }).join('');
+    var w = won.map(function (c) { return cardHTML(c, 'sm'); }).join('');
+    var a = add.area.map(function (c) { return cardHTML(c, 'sm'); }).join('');
+    return '<div class="slate ex"><h4>중복 예시</h4><p style="font-size:13.5px">플레이어 B가 방금 트릭을 이겨 초록 3과 빨강 7을 자기 앞에 놓습니다. B에게는 이미 7이 한 장 있으므로 7 두 장을 모두 버립니다.</p>' +
+      '<div class="cards"><div class="cwrap"><span style="font-weight:400;font-size:12px">기존 점수 영역</span><div style="display:flex;gap:4px">' + b + '</div></div><div class="cwrap"><span style="font-weight:400;font-size:12px">이번에 획득</span><div style="display:flex;gap:4px">' + w + '</div></div><div class="cwrap"><span style="font-weight:400;font-size:12px">정리 후</span><div style="display:flex;gap:4px">' + a + '</div></div></div>' +
+      '<div class="res">정리 후 합계: <b>' + E.areaSum(add.area) + '점</b> (버려진 카드: ' + add.removed.map(cardName).join(', ') + ')</div></div>';
+  }
+
+  var REF = {
+    summary: function () {
+      return '<h3>룰 요약 <small>Rules Summary</small></h3>' +
+        '<p>샤덴프로이데는 <b>트릭 테이킹</b> 카드 게임입니다. 상대가 점수를 너무 많이 얻어 <b>40점을 넘기고 추락</b>하기를 바라며 플레이합니다.</p>' +
+        '<ul class="star"><li><b>두 번째로 높은 카드</b>가 트릭을 이깁니다.</li><li>트릭에서 모은 카드의 <b>숫자가 점수</b>가 됩니다.</li><li>점수 영역에 <b>같은 숫자</b>의 카드가 있으면 서로 <b>상쇄되어 버려집니다</b>.</li><li>40점을 <b>초과</b>한 플레이어는 파멸하고, 남은 플레이어 중 <b>가장 높은 점수</b>가 승리합니다.</li></ul>' +
+        '<h3>준비 <small>Setup</small></h3>' +
+        '<ul class="star"><li><b>5인:</b> 카드 50장을 섞어 각자 10장씩.</li><li><b>4인:</b> 카드 50장을 섞어 각자 12장씩. 남은 2장은 뒷면으로 치워 둡니다.</li><li><b>3인:</b> 각 무늬의 −2, −1, 9를 게임에서 제외(38장). 각자 12장씩, 남은 2장은 뒷면으로 치워 둡니다.</li></ul>' +
+        '<h3>라운드 진행 <small>Round Overview</small></h3>' +
+        '<ol><li>선 플레이어가 손에서 아무 카드나 냅니다.</li><li>나머지 플레이어는 시계 방향으로, 가능하면 <b>리드 무늬를 따라내야</b> 합니다. 따라낼 수 없으면 아무 카드나 낼 수 있습니다.</li><li>모두 카드를 한 장씩 내면, <b>리드 무늬에서 두 번째로 높은 카드</b>를 낸 플레이어가 트릭을 이기고 다음 트릭의 선이 됩니다. 리드 무늬 카드가 1장뿐이면 그 카드가 이깁니다.</li><li>손패가 모두 없어질 때까지 반복합니다.</li><li><b>라운드 종료:</b> 점수 트래커를 갱신합니다.</li></ol>' +
+        '<h3>빠른 참조 <small>Quick Reference</small></h3>' +
+        '<ul class="star"><li>리드 무늬에 맞는 카드 중 <b>두 번째로 높은 카드</b>가 트릭을 이깁니다.</li><li>획득한 카드 중 <b>중복된 숫자는 제거</b>됩니다.</li><li>누군가 <b>40점을 초과</b>하면 게임이 끝납니다. 그 플레이어는 탈락하고, 남은 플레이어 중 가장 높은 점수의 플레이어가 승리합니다.</li></ul>';
+    },
+    rules: function () {
+      return '<h3>샤덴프로이데 <small>Schadenfreude</small></h3>' +
+        '<p><b>[ˈSHä-dᵊn-ˌfrȯi-də] 명사</b><br>다른 사람의 불행을 보며 느끼는 만족감이나 즐거움.</p>' +
+        '<p>샤덴프로이데에 오신 것을 환영합니다. 여기서는 상대가 점수를 너무 많이 얻어 패배하기를 응원하게 됩니다! 몇 가지 반전이 있는 트릭 테이킹 카드 게임입니다.</p>' +
+        '<ul class="star"><li>두 번째로 높은 카드가 트릭을 이깁니다.</li><li>트릭으로 모은 카드의 숫자가 점수에 더해집니다.</li><li>점수 더미에 같은 숫자의 카드(예: 9 두 장)가 있으면 서로 상쇄되어 사라집니다.</li><li>40점을 초과한 플레이어는 파멸(추락)하고, 남은 플레이어 중 가장 높은 점수를 가진 플레이어가 승리합니다!</li></ul>' +
+        '<h3>트릭 테이킹 게임이란? <small>What’s a Trick-taking Game?</small></h3>' +
+        '<p>하트나 스페이드 같은 트릭 테이킹 게임에서는 손패를 받고 여러 번의 “트릭”을 진행합니다. 한 플레이어가 카드를 내면 나머지 플레이어도 가능하면 첫 카드(리드 카드)의 무늬에 맞춰 손에서 카드를 한 장씩 냅니다. 샤덴프로이데에서는 <b>리드 무늬에서 두 번째로 높은 숫자</b>의 카드를 낸 플레이어가 트릭을 이기고 그 카드들을 가져갑니다.</p>' +
+        '<h3>구성물 <small>Components</small></h3>' +
+        '<p>카드 50장(4개 무늬 × −3, −2, −1, 1~9 = 48장, 광대 0과 10), 참조 카드 5장, 점수 트래커 1개, 점수 마커 5개. 이 앱에서는 참조 카드를 이 서랍의 “인원별 준비” 탭이 대신합니다.</p>' +
+        '<h3>준비 <small>Setup</small></h3>' +
+        '<ol><li>점수 트래커를 테이블에 놓습니다.</li><li>각자 점수 마커를 하나 골라 점수 트래커 근처에 둡니다.</li><li>각자 자기 점수 마커와 같은 색의 참조 카드를 가져와, 플레이어 수에 맞는 면이 보이게 뒤집습니다.</li><li>플레이어 수에 따라 카드를 나눠 줍니다.<ul class="star"><li><b>5인:</b> 50장을 모두 섞어 각자 10장씩.</li><li><b>4인:</b> 50장을 모두 섞어 각자 12장씩. 남은 2장은 뒷면으로 치워 둡니다.</li><li><b>3인:</b> 각 무늬의 −2, −1, 9 카드를 게임에서 제외합니다. 남은 38장을 섞어 각자 12장씩 나누고, 남은 2장은 뒷면으로 치워 둡니다.</li></ul></li><li>첫 라운드의 선은 가장 최근에 남의 불행을 보고 웃은 플레이어입니다. 또는 무작위로 정해도 됩니다. <i>(이 앱은 무작위로 정합니다.)</i></li></ol>' +
+        '<h3>라운드 진행 <small>Round Overview</small></h3>' +
+        '<p>샤덴프로이데는 정해지지 않은 횟수의 라운드로 진행되며, 각 라운드는 다음 순서를 따릅니다.</p>' +
+        '<ol><li>선 플레이어가 손에서 아무 카드나 냅니다(리드).</li><li>나머지 플레이어는 시계 방향으로 <b>가능하면 리드 무늬를 따라내야</b> 합니다. 따라낼 수 없으면 손에서 아무 카드나 낼 수 있습니다.</li><li>모든 플레이어가 트릭에 카드를 한 장씩 내면, <b>리드 무늬에서 두 번째로 높은 카드</b>를 낸 플레이어가 트릭을 이기고 다음 트릭의 선이 됩니다. 리드 무늬 카드가 1장뿐이면 그 카드가 이깁니다.</li><li>모든 플레이어의 손패가 없어질 때까지 반복합니다.</li><li><b>라운드 종료:</b> 점수 트래커를 갱신합니다.</li></ol>' +
+        '<h3>광대 카드 <small>Jester Cards</small></h3>' +
+        '<p>광대 카드는 “0”과 “10” 두 장입니다. 이 두 장은 <b>언제나 리드 무늬로 취급</b>되며 어느 트릭에서든 낼 수 있습니다. 다만 광대 카드를 반드시 내야 하는 것은 아닙니다. 광대 카드로 선을 잡으면, <b>다음에 나오는 일반 카드</b>가 리드 무늬를 정합니다.</p>' +
+        '<h3>트릭 획득 <small>Winning a Trick</small></h3>' +
+        '<p>트릭의 승자(리드 무늬에서 두 번째로 높은 카드를 낸 플레이어)는 <b>자기가 낸 카드</b>와, <b>리드 무늬를 따르지 않은 광대 아닌 카드</b>를 모두 가져갑니다. 이 카드들을 자기 앞에 앞면으로 놓고, 나머지 카드는 버립니다.</p>' +
+        '<h3>중복 버리기 <small>Discarding Duplicates</small></h3>' +
+        '<p>점수 영역에 이미 있는 카드와 <b>같은 숫자</b>의 카드를 가져오면, 그 카드들을 버립니다. 한 트릭에서 가져온 카드 중 2장이 같은 숫자라면 둘 다 버립니다. 같은 숫자 3장을 가져오면 2장을 버리고 1장을 남깁니다. 점수 영역에는 <b>같은 숫자의 카드가 2장 이상 있을 수 없습니다.</b></p>' +
+        '<h3>라운드 종료 점수 계산 <small>End of Round Scoring</small></h3>' +
+        '<p>모든 플레이어가 손패를 다 내면, 각자 모은 카드로 점수를 계산합니다. 점수 영역에 있는 카드의 숫자를 모두 더한 만큼 점수 트래커의 점수 마커를 움직입니다(양수는 앞으로, 음수는 뒤로). 점수 마커는 <b>0 아래로 내려갈 수 없습니다.</b></p>' +
+        '<h3>다음 라운드 <small>Next Round</small></h3>' +
+        '<p>40점을 초과한 플레이어가 아직 없다면, 모든 카드를 모아 섞고 새 손패를 나눠 줍니다.</p>' +
+        '<p><b>점수가 가장 낮은 플레이어</b>가 다음 라운드의 첫 트릭에서 선을 잡습니다. 가장 낮은 점수가 동점이면 그들은 제외하고 다음으로 낮은 점수의 플레이어가 선입니다. 모든 플레이어가 최저 점수로 동점이면 무작위로 선을 정합니다.</p>' +
+        '<h3>게임 종료 <small>End of the Game</small></h3>' +
+        '<p>점수가 40점을 초과한 플레이어는 성에서 추락하여 게임이 끝납니다. 40점을 초과한 플레이어는 승리할 수 없습니다.</p>' +
+        '<p>점수가 가장 높은(단, 40점 이하) 플레이어가 게임에서 승리합니다.</p>' +
+        '<p>가장 높은 점수가 동점이면 그 플레이어들은 탈락하고, 그다음으로 높은 점수의 플레이어가 승리합니다. 아무도 승리하지 못할 수도 있습니다.</p>' +
+        '<p>한 라운드에서 모든 플레이어가 40점을 초과했다면, 가장 높은 점수의 플레이어가 승리합니다.</p>' +
+        '<p class="note"><b>앱에서 룰북이 정하지 않은 부분.</b> ① 최저 점수 동점을 제외한 뒤에도 유일한 점수가 없으면 최저 점수 플레이어 중 무작위로 선을 정합니다. ② 모든 플레이어가 40점을 초과했는데 최고점이 동점이면 공동 승리로 표시합니다.</p>';
+    },
+    jester: function () {
+      return '<h3>광대 카드 <small>Jester Cards · 특수 카드</small></h3>' +
+        '<div class="jgrid">' +
+        '<div class="slate jcard">' + cardHTML(48, 'lg') + '<div><h4 style="text-align:left">광대 0</h4><p style="font-size:13.5px">리드 무늬로 취급되는 <b>0</b>번 카드. 이 트릭 안에서 숫자 0으로 비교됩니다(−1과 1 사이).</p></div></div>' +
+        '<div class="slate jcard">' + cardHTML(49, 'lg') + '<div><h4 style="text-align:left">광대 10</h4><p style="font-size:13.5px">리드 무늬로 취급되는 <b>10</b>번 카드. 일반 카드는 9가 최대이므로 항상 가장 높은 카드가 됩니다.</p></div></div></div>' +
+        '<h3>능력 정리</h3>' +
+        '<ul class="star">' +
+        '<li><b>언제나 리드 무늬.</b> 어느 무늬가 리드되든 광대는 리드 무늬 카드로 셉니다. 그래서 두 번째로 높은 카드를 가릴 때 함께 순위에 들어갑니다.</li>' +
+        '<li><b>언제든 낼 수 있음.</b> 리드 무늬 카드를 가지고 있어도 따라내기 대신 광대를 낼 수 있습니다. 반대로 광대를 <b>반드시 내야 하는 상황은 없습니다.</b></li>' +
+        '<li><b>광대로 선을 잡으면</b> 그 트릭의 무늬는 아직 정해지지 않습니다. 이때 뒤따르는 플레이어는 아무 카드나 낼 수 있고, <b>다음에 나온 일반 카드</b>가 리드 무늬를 정합니다. 그 뒤의 플레이어는 정해진 무늬를 따라내야 합니다.</li>' +
+        '<li><b>광대는 무늬를 가져가지 않음.</b> 승자가 가져오는 “리드 무늬를 따르지 않은 카드”는 광대 아닌 카드만 해당합니다. 다른 플레이어가 낸 광대는 항상 버려집니다.</li>' +
+        '</ul>' +
+        '<h3>이렇게 작동합니다 <small>룰북 예시로 확인</small></h3>' +
+        '<ul class="star">' +
+        '<li><b>광대 10을 낸 트릭:</b> 순위 맨 위가 광대 10이므로, 리드 무늬 일반 카드 중 <b>가장 높은 카드</b>가 두 번째로 높은 카드가 되어 승리합니다. (예: 빨강 4, 7, 9와 광대 10 → 빨강 9 승리)</li>' +
+        '<li><b>광대 0을 낸 트릭:</b> 광대 0도 순위에 들어갑니다. 리드 무늬 카드가 일반 카드 1장과 광대 0뿐이라면 광대 0이 두 번째로 높은 카드가 되어 트릭을 이기고, 승자는 자기가 낸 카드(광대 0, 0점)를 가져갑니다.</li>' +
+        '<li><b>광대 10은 승리하지 못함:</b> 어떤 트릭에서도 10보다 높은 카드는 없으므로 광대 10은 두 번째로 높은 카드가 될 수 없고, 항상 버려집니다.</li>' +
+        '<li><b>광대 선 + 무늬 정하기:</b> 선이 광대를 내고 다음 플레이어가 빨강 7을 내면 이 트릭의 리드 무늬는 빨강입니다. 이후 빨강 카드가 있는 플레이어는 빨강(또는 광대)을 내야 합니다.</li>' +
+        '</ul>';
+    },
+    examples: function () {
+      var R = 0, B = 1, Y = 2, G = 3;
+      return '<h3>룰북 예시 <small>앱 엔진이 규칙대로 다시 계산한 결과</small></h3>' +
+        exampleBlock('무늬 따라내기 예시', '플레이어 A가 빨강 4로 선을 잡습니다. 플레이어 B와 C는 빨강 카드가 있어 따라내야 하며 각각 7과 9를 냅니다. 플레이어 D는 빨강 카드가 없어 아무 카드나 낼 수 있고, 초록 8을 냅니다. <b>플레이어 B</b>가 리드 무늬에서 두 번째로 높은 카드인 빨강 7로 트릭을 이깁니다.', [cid(R, 4), cid(R, 7), cid(R, 9), cid(G, 8)]) +
+        exampleBlock('단일 무늬 예시', '플레이어 A가 빨강 4로 선을 잡았지만, 빨강 카드가 남은 사람은 A뿐입니다. B, C, D는 무늬를 따라낼 수 없으므로 아무 카드나 낼 수 있습니다. 리드 무늬 카드가 A의 것 하나뿐이므로 <b>A</b>가 트릭을 이깁니다.', [cid(R, 4), cid(B, 5), cid(Y, -1), cid(G, 3)]) +
+        exampleBlock('광대로 따라내기 예시', '플레이어 A가 빨강 4로 선을 잡습니다. B와 C는 빨강 카드가 있어 따라내야 하며 7과 9를 냅니다. 플레이어 D는 손에 빨강 카드가 있지만 대신 광대 10을 냅니다. 광대 덕분에 빨강 9가 리드 무늬에서 두 번째로 높은 카드가 되어 <b>플레이어 C</b>가 빨강 9로 이깁니다.', [cid(R, 4), cid(R, 7), cid(R, 9), E.JESTER10]) +
+        exampleBlock('광대로 선 잡기 예시', '플레이어 A가 광대 10으로 선을 잡습니다. 이번 트릭의 무늬가 아직 정해지지 않았으므로 B는 아무 카드나 낼 수 있고, 빨강 7을 내어 무늬를 정합니다. C와 D는 빨강 카드가 있어 따라내야 하며 각각 빨강 9와 빨강 4를 냅니다. <b>플레이어 C</b>가 이깁니다.', [E.JESTER10, cid(R, 7), cid(R, 9), cid(R, 4)]) +
+        exampleBlock('트릭 획득 예시 ①', '빨강이 리드된 트릭입니다. 승자는 빨강 7을 가져가고 나머지는 모두 버립니다(전부 리드 무늬를 따랐고, 광대는 언제나 리드 무늬로 취급되기 때문입니다).', [cid(R, 5), cid(R, -2), E.JESTER10, cid(R, 7)]) +
+        exampleBlock('트릭 획득 예시 ②', '승자는 빨강 7과, 리드 무늬를 따르지 않은 초록 3을 가져가고 나머지는 버립니다.', [cid(R, 5), cid(G, 3), cid(R, 9), cid(R, 7)]) +
+        dupExample();
+    },
+    glossary: function () {
+      var rows = [
+        ['Trick', '트릭', '모든 플레이어가 카드를 한 장씩 내는 한 판'],
+        ['Lead player / lead', '선 플레이어 / 리드', '트릭의 첫 카드를 내는 플레이어'],
+        ['Lead suit', '리드 무늬', '선이 낸 카드의 무늬. 광대로 시작하면 다음 일반 카드가 정함'],
+        ['Follow suit', '무늬 따라내기', '리드 무늬 카드가 있으면 그 무늬를 내야 하는 의무'],
+        ['Second-highest', '두 번째로 높은 카드', '리드 무늬 카드(광대 포함) 중 2등. 1장뿐이면 그 카드'],
+        ['Jester', '광대 카드', '숫자 0과 10, 항상 리드 무늬로 취급'],
+        ['Score area / pile', '점수 영역 (점수 더미)', '트릭으로 가져온 카드를 앞면으로 두는 곳'],
+        ['Duplicates', '중복', '같은 숫자의 카드. 점수 영역에서 상쇄되어 버려짐'],
+        ['Score tracker', '점수 트래커', '성(탑) 모양 점수판. 1~40칸'],
+        ['Score marker', '점수 마커', '플레이어의 현재 점수를 표시하는 말'],
+        ['Reference card', '참조 카드', '인원수별 준비와 카드 구성을 알려 주는 카드'],
+        ['Fall off the castle', '성에서 추락', '점수가 40점을 초과해 탈락하는 것']
+      ];
+      return '<h3>용어 <small>Glossary</small></h3><table class="gl"><thead><tr><th>영문 (룰북)</th><th>한글</th><th>뜻</th></tr></thead><tbody>' +
+        rows.map(function (r) { return '<tr><td>' + r[0] + '</td><td><b>' + r[1] + '</b></td><td>' + r[2] + '</td></tr>'; }).join('') + '</tbody></table>' +
+        '<h3>무늬</h3><table class="gl"><tbody>' + SUIT.map(function (s, i) { return '<tr><td style="width:44px"><span class="card s' + i + ' c-sm" style="display:block"><i class="paint"></i><b class="n tl">' + (i + 3) + '</b><span class="ic tl">' + ICON[s.key] + '</span></span></td><td><b>' + s.name + '</b></td><td>' + s.item + ' 문양 · −3, −2, −1, 1~9 (12장)</td></tr>'; }).join('') + '</tbody></table>';
+    },
+    setup: function () {
+      return '<h3>인원별 준비 <small>참조 카드</small></h3>' +
+        '<table class="plan"><thead><tr><th>인원</th><th>사용 카드</th><th>손패</th><th>치워 두는 카드</th><th>트릭 수</th></tr></thead><tbody>' +
+        '<tr><td><b>3인</b></td><td>38장<br><small>각 무늬의 −2, −1, 9 제외</small></td><td>12장</td><td>2장</td><td>12</td></tr>' +
+        '<tr><td><b>4인</b></td><td>50장</td><td>12장</td><td>2장</td><td>12</td></tr>' +
+        '<tr><td><b>5인</b></td><td>50장</td><td>10장</td><td>없음</td><td>10</td></tr></tbody></table>' +
+        '<h3>점수 트래커 <small>Score Tracker</small></h3>' +
+        '<ul class="star"><li>칸은 1~40까지. 마커는 이번 라운드에 모은 카드의 합만큼 앞(음수는 뒤)으로 움직이며 <b>0 아래로 내려가지 않습니다</b>.</li><li>40을 <b>넘으면</b>(41 이상) 성에서 추락합니다. 정확히 40점은 안전합니다.</li><li>트래커 위 점선 마커는 <b>이번 라운드 진행 중 예상 위치</b>이고, 실선 마커는 라운드가 끝나 확정된 점수입니다.</li></ul>' +
+        '<h3>카드 구성</h3><p>4개 무늬 각 12장(−3, −2, −1, 1, 2, 3, 4, 5, 6, 7, 8, 9) + 광대 0, 광대 10 = 50장</p>';
+    }
+  };
+  var TABS = [['summary', '요약'], ['rules', '전체 규칙'], ['jester', '광대 카드'], ['examples', '예시'], ['glossary', '용어'], ['setup', '인원별 준비']];
+
+  /* ============ 상태 ============ */
+  var G = null, GID = 0, paused = false, skipper = null, pendingReject = null;
+  var SPEEDS = { slow: 1.5, normal: 1, fast: 0.45 };
+  var cfg = {
+    n: parseInt(store('n'), 10) || 4,
+    level: store('level') || 'normal',
+    name: store('name') || '나',
+    speed: store('speed') || 'normal'
+  };
+  if ([3, 4, 5].indexOf(cfg.n) < 0) cfg.n = 4;
+  if (!LEVELNAME[cfg.level]) cfg.level = 'normal';
+  if (!SPEEDS[cfg.speed]) cfg.speed = 'normal';
+
+  function sp() { return SPEEDS[cfg.speed]; }
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  async function wait(ms) {
+    var gid = GID;
+    await new Promise(function (res) {
+      var t = setTimeout(done, ms * sp());
+      function done() { clearTimeout(t); if (skipper === done) skipper = null; res(); }
+      skipper = done;
+    });
+    while (paused && gid === GID) await sleep(150);
+    if (gid !== GID) throw ABORT;
+  }
+  function chk(gid) { if (gid !== GID) throw ABORT; }
+  function pname(p) { return G.names[p]; }
+
+  /* ============ 시작 화면 ============ */
+  function renderSetup() {
+    GID++; paused = false;
+    if (pendingReject) { pendingReject(ABORT); pendingReject = null; }
+    if (skipper) skipper();
+    G = null;
+    var app = $('#app');
+    var info = { 3: '카드 38장 · 손패 12장<br>(−2, −1, 9 제외)', 4: '카드 50장 · 손패 12장<br>2장 치워 둠', 5: '카드 50장 · 손패 10장<br>전부 사용' };
+    app.innerHTML =
+      '<div class="setup">' +
+      '<section class="sheet" aria-labelledby="intro-h"><h2 class="h-rule" id="intro-h">Schadenfreude<small>샤덴프로이데</small></h2>' +
+      '<p class="def"><span class="ipa">[ˈSHä-dᵊn-ˌfrȯi-də]</span> 명사<br>다른 사람의 불행을 보며 느끼는 만족감이나 즐거움.</p>' +
+      '<p style="margin-top:10px">샤덴프로이데에 오신 것을 환영합니다. 여기서는 상대가 점수를 너무 많이 얻어 패배하기를 응원하게 됩니다! 몇 가지 반전이 있는 트릭 테이킹 카드 게임입니다.</p>' +
+      '<ul class="twist"><li>두 번째로 높은 카드가 트릭을 이깁니다.</li><li>트릭으로 모은 카드의 숫자가 점수에 더해집니다.</li><li>점수 더미에 같은 숫자의 카드(예: 9 두 장)가 있으면 서로 상쇄되어 사라집니다.</li><li>40점을 초과한 플레이어는 파멸하고, 남은 플레이어 중 가장 높은 점수의 플레이어가 승리합니다!</li></ul>' +
+      '<p style="margin-top:14px"><button class="btn ghost" id="open-ref">규칙서 먼저 읽기</button></p></section>' +
+      '<section class="sheet" aria-labelledby="set-h"><h2 class="h-rule" id="set-h">Setup<small>게임 설정</small></h2>' +
+      '<div class="field"><span class="lbl">플레이어 수 (나 포함)</span><div class="pc" id="pc">' +
+      [3, 4, 5].map(function (n) { return '<button type="button" data-n="' + n + '" aria-pressed="' + (cfg.n === n) + '"><b>' + n + '인</b><span>AI ' + (n - 1) + '명<br>' + info[n] + '</span></button>'; }).join('') + '</div></div>' +
+      '<div class="field"><span class="lbl">AI 실력</span><div class="lvl" id="lvl">' +
+      [['easy', '쉬움', '거의 무작위'], ['normal', '보통', '카드 수읽기'], ['hard', '어려움', '깊은 시뮬레이션']].map(function (l) { return '<button type="button" data-l="' + l[0] + '" aria-pressed="' + (cfg.level === l[0]) + '">' + l[1] + '<small>' + l[2] + '</small></button>'; }).join('') + '</div></div>' +
+      '<div class="field"><label for="nm">내 이름</label><input type="text" id="nm" maxlength="8" value="' + esc(cfg.name) + '"></div>' +
+      '<div class="field"><span class="lbl">앉는 순서 (시계 방향)</span><div class="seatprev" id="seatprev"></div></div>' +
+      '<button class="btn red" id="go" style="font-size:17px;padding:12px 28px">게임 시작</button>' +
+      '<p style="font-size:12.5px;color:var(--ink-soft);margin-top:12px">첫 라운드의 선은 무작위로 정해집니다(룰북의 대안 규칙).</p></section></div>';
+    function seatPrev() {
+      var h = '';
+      for (var p = 0; p < cfg.n; p++) h += '<span class="chip"><span class="tokdot">' + pawnSVG(PCOL[p], (p === 0 ? (cfg.name || '나') : AINAMES[p - 1]).charAt(0)) + '</span>' + esc(p === 0 ? (cfg.name || '나') : AINAMES[p - 1] + ' (AI)') + '</span>';
+      $('#seatprev').innerHTML = h;
+    }
+    seatPrev();
+    $('#pc').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; cfg.n = +b.dataset.n; store('n', cfg.n); [].forEach.call($('#pc').children, function (x) { x.setAttribute('aria-pressed', x === b); }); seatPrev(); };
+    $('#lvl').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; cfg.level = b.dataset.l; store('level', cfg.level); [].forEach.call($('#lvl').children, function (x) { x.setAttribute('aria-pressed', x === b); }); };
+    $('#nm').oninput = function () { cfg.name = this.value.trim() || '나'; store('name', cfg.name); seatPrev(); };
+    $('#go').onclick = startGame;
+    $('#open-ref').onclick = function () { openRef('rules'); };
+    $('#new-game').hidden = true;
+  }
+
+  /* ============ 게임 화면 구성 ============ */
+  function cellPos(pos) {
+    if (pos === 'fall') return [1, 8];
+    if (typeof pos === 'string' && pos.indexOf('fall') === 0) return [1 + (+pos.slice(4) % 3), 8];
+    if (pos === 0) return [4, 8];
+    var r = Math.floor((pos - 1) / 5), i = (pos - 1) % 5;
+    return [r % 2 === 0 ? 4 - i : i, 7 - r];
+  }
+  var SLOTS = {
+    1: [[0, 0, 1]], 2: [[-20, 0, .72], [20, 0, .72]], 3: [[-22, -18, .62], [22, -18, .62], [0, 20, .62]],
+    4: [[-24, -22, .56], [24, -22, .56], [-24, 22, .56], [24, 22, .56]], 5: [[-24, -22, .56], [24, -22, .56], [-24, 22, .56], [24, 22, .56], [0, 0, .56]]
+  };
+  function buildTower() {
+    var cells = '';
+    for (var row = 0; row < 8; row++) {
+      var r = 7 - row;
+      for (var col = 0; col < 5; col++) {
+        var i = r % 2 === 0 ? 4 - col : col, pos = r * 5 + i + 1;
+        cells += '<div class="tc' + (pos % 5 === 0 ? ' m5' : '') + (pos === 40 ? ' m40' : '') + '">' + pos + '</div>';
+      }
+    }
+    cells += '<div class="tc pit">41 이상<br>추락</div><div class="tc gap"></div><div class="tc start">0<br>출발</div>';
+    var mk = '';
+    for (var p = 0; p < G.n; p++) mk += '<div class="mk" id="mk' + p + '"><div class="pawn">' + pawnSVG(PCOL[p], G.names[p].charAt(0)) + '</div></div>';
+    for (var q = 0; q < G.n; q++) mk += '<div class="mk ghost" id="gh' + q + '" style="opacity:0"><div class="pawn">' + pawnSVG(PCOL[q], G.names[q].charAt(0)) + '</div></div>';
+    return '<div class="tower"><div class="tgrid">' + cells + '</div><div class="mk-layer">' + mk + '</div></div>';
+  }
+  function layoutMarkers() {
+    var groups = {}, p, k;
+    for (p = 0; p < G.n; p++) { k = String(G.disp[p]); (groups[k] = groups[k] || []).push(p); }
+    var fallIdx = 0;
+    Object.keys(groups).forEach(function (key) {
+      var list = groups[key];
+      list.forEach(function (pl, idx) {
+        var el = $('#mk' + pl), pos = G.disp[pl];
+        if (pos === 'fall') { pos = 'fall' + (fallIdx++); }
+        var xy = cellPos(pos), sl = SLOTS[Math.min(list.length, 5)] [idx];
+        if (G.disp[pl] === 'fall') sl = [0, 0, .9];
+        el.style.transform = 'translate(' + (xy[0] * 100) + '%,' + (xy[1] * 100) + '%)';
+        el.firstChild.style.transform = 'translate(' + sl[0] + '%,' + sl[1] + '%) scale(' + sl[2] + ')';
+        el.style.zIndex = 10 + idx;
+      });
+    });
+    var gg = {};
+    for (p = 0; p < G.n; p++) {
+      var gp = G.ghost[p];
+      var el2 = $('#gh' + p);
+      if (gp === null || gp === undefined || gp === G.disp[p]) { el2.style.opacity = 0; continue; }
+      (gg[gp] = gg[gp] || []).push(p);
+    }
+    Object.keys(gg).forEach(function (key) {
+      var list = gg[key];
+      list.forEach(function (pl, idx) {
+        var el = $('#gh' + pl), xy = cellPos(+key), sl = SLOTS[Math.min(list.length, 5)][idx];
+        el.style.opacity = 1;
+        el.style.transform = 'translate(' + (xy[0] * 100) + '%,' + (xy[1] * 100) + '%)';
+        el.firstChild.style.transform = 'translate(' + (sl[0] + 10) + '%,' + (sl[1] + 10) + '%) scale(' + (sl[2] * .8) + ')';
+        el.style.zIndex = 5 + idx;
+      });
+    });
+  }
+  function provisional(p) { return E.applyRoundScore(G.markers[p], E.areaSum(G.areas[p])); }
+  function refreshGhosts() {
+    for (var p = 0; p < G.n; p++) {
+      if (G.phase !== 'playing') { G.ghost[p] = null; continue; }
+      var v = provisional(p);
+      G.ghost[p] = v > 40 ? 40 : v;
+    }
+    layoutMarkers();
+  }
+
+  function startGame() {
+    var gid = ++GID;
+    if (pendingReject) { pendingReject(ABORT); pendingReject = null; }
+    if (skipper) skipper();
+    paused = false;
+    var n = cfg.n, rng = E.mulberry32((Date.now() ^ (Math.random() * 1e9)) >>> 0);
+    G = {
+      n: n, level: cfg.level, rng: rng, gid: gid,
+      names: [cfg.name || '나'].concat(AINAMES.slice(0, n - 1)),
+      markers: new Array(n).fill(0), disp: new Array(n).fill(0), ghost: new Array(n).fill(null),
+      round: 0, leader: Math.floor(rng() * n), hands: [], areas: [], seen: [], voids: [], plays: [], leadSuit: null,
+      turn: 0, trickNo: 0, phase: 'idle', felt: { mode: 'idle' }, log: [], fx: { fresh: {}, gone: {} }, thinking: -1, newPlay: -1
+    };
+    buildScreen();
+    $('#new-game').hidden = false;
+    runGame(gid).catch(function (e) { if (e !== ABORT) { console.error(e); } });
+  }
+
+  function buildScreen() {
+    var app = $('#app');
+    var opps = '';
+    for (var p = 1; p < G.n; p++) opps += seatHTML(p);
+    app.innerHTML =
+      '<div class="game">' +
+      '<aside class="side" aria-label="점수">' +
+      '<details class="towerbox" id="towerbox"><summary>점수 트래커</summary>' + buildTower() +
+      '<div class="legend"><span><i class="solid"></i>확정 점수</span><span><i class="dash"></i>진행 중 예상</span></div></details>' +
+      '<div class="slate"><h3>점수 현황</h3><div class="board" id="board"></div></div>' +
+      '</aside>' +
+      '<section class="table" aria-label="게임 테이블">' +
+      '<div class="bar"><div class="rinfo" id="rinfo"></div><div class="tools"><span class="sel">진행 속도 <span class="seg" id="spd">' +
+      [['slow', '느림'], ['normal', '보통'], ['fast', '빠름']].map(function (s) { return '<button type="button" data-s="' + s[0] + '" aria-pressed="' + (cfg.speed === s[0]) + '">' + s[1] + '</button>'; }).join('') + '</span></span></div></div>' +
+      '<div class="opps" id="opps">' + opps + '</div>' +
+      '<div class="felt" id="felt" aria-live="polite"></div>' +
+      seatHTML(0) +
+      '<div class="myhand" id="myhand" aria-label="내 손패"></div>' +
+      '<details class="logbox"><summary>진행 기록</summary><ol id="log"></ol></details>' +
+      '</section></div>';
+    $('#towerbox').open = window.innerWidth > 880;
+    $('#spd').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; cfg.speed = b.dataset.s; store('speed', cfg.speed); [].forEach.call($('#spd').children, function (x) { x.setAttribute('aria-pressed', x === b); }); };
+    $('#felt').onclick = function () { if (skipper) skipper(); };
+    layoutMarkers(); renderBoard();
+  }
+  function seatHTML(p) {
+    return '<div class="seat' + (p === 0 ? ' me' : '') + '" id="seat' + p + '"><div class="seat-head"><span class="tokdot">' + pawnSVG(PCOL[p], G.names[p].charAt(0)) + '</span><b>' + esc(G.names[p]) + (p ? ' <small style="font-weight:400">(AI)</small>' : ' <small style="font-weight:400">(나)</small>') + '</b><span class="tags"></span></div><div class="seat-meta"></div><div class="area" id="area' + p + '"></div></div>';
+  }
+
+  /* ============ 렌더링 ============ */
+  function renderBoard() {
+    var h = '';
+    for (var p = 0; p < G.n; p++) {
+      var off = G.markers[p], sum = E.areaSum(G.areas[p] || []), pr = G.phase === 'playing' ? provisional(p) : off;
+      var out = off > 40;
+      var small = '';
+      if (G.phase === 'playing') small = '이번 라운드 ' + (sum > 0 ? '+' : '') + sum + (pr !== off || sum !== 0 ? ' → 예상 ' + (G.areas[p] && E.applyRoundScore(off, sum) > 40 ? E.applyRoundScore(off, sum) + ' 추락 위험' : pr) : '');
+      if (out) small = '추락 (40 초과)';
+      h += '<div class="prow' + (pr > 40 || out ? ' danger' : '') + (out ? ' out' : '') + '"><span class="tokdot">' + pawnSVG(PCOL[p], G.names[p].charAt(0)) + '</span><span class="nm">' + esc(G.names[p]) + '</span><span class="sc">' + off + '<small>' + small + '</small></span></div>';
+    }
+    $('#board').innerHTML = h;
+  }
+  function renderRoundInfo() {
+    var nt = E.handSize(G.n);
+    $('#rinfo').innerHTML = '라운드 ' + G.round + '<small>' + (G.phase === 'playing' ? '트릭 ' + Math.min(G.trickNo, nt) + ' / ' + nt : '') + '</small>';
+  }
+  function renderSeat(p) {
+    var seat = $('#seat' + p);
+    seat.classList.toggle('turn', G.phase === 'playing' && G.turn === p && !(G.felt.win !== undefined && G.felt.win !== null));
+    var tags = '';
+    if (G.phase === 'playing' && G.trickLead === p) tags += '<span class="tag lead">선</span>';
+    if (G.thinking === p) tags += '<span class="tag think">생각 중…</span>';
+    if (G.phase === 'playing' && p === 0 && G.turn === 0 && G.humanTurn) tags += '<span class="tag think">내 차례</span>';
+    seat.querySelector('.tags').innerHTML = tags;
+    var cnt = G.hands[p] ? G.hands[p].length : 0;
+    var sum = E.areaSum(G.areas[p] || []);
+    seat.querySelector('.seat-meta').innerHTML = (p ? '<span class="backs">' + backHTML('xs') + '× ' + cnt + '</span>' : '<span>손패 ' + cnt + '장</span>') +
+      '<span>점수 ' + G.markers[p] + '</span>' + (G.phase === 'playing' ? '<span>이번 라운드 ' + (sum > 0 ? '+' : '') + sum + '</span>' : '');
+  }
+  function renderArea(p) {
+    var el = $('#area' + p);
+    var sz = p === 0 ? 'sm' : 'xs';
+    var fresh = G.fx.fresh[p] || [], gone = G.fx.gone[p] || [];
+    var cards = G.areas[p] || [];
+    var h = '';
+    var show = cards.slice().sort(function (a, b) { return E.valOf(a) - E.valOf(b); });
+    show.forEach(function (c) { h += cardHTML(c, sz, fresh.indexOf(c) >= 0 ? 'fresh' : ''); });
+    gone.forEach(function (c) { h += cardHTML(c, sz, 'gone'); });
+    if (!show.length && !gone.length) h = '<span class="none">획득한 카드 없음</span>';
+    h += '<span class="sum">' + (E.areaSum(cards) > 0 ? '+' : '') + E.areaSum(cards) + '</span>';
+    el.innerHTML = h;
+  }
+  function renderSeats() { for (var p = 0; p < G.n; p++) { renderSeat(p); } }
+  function renderFelt() {
+    var f = G.felt, el = $('#felt'), h = '';
+    if (f.mode === 'roundEnd') {
+      h += '<h3 style="text-align:center">라운드 ' + G.round + ' 종료 · 점수 계산</h3><table class="sumtab"><thead><tr><th>플레이어</th><th>획득 카드</th><th class="r">합계</th><th class="r">점수 이동</th></tr></thead><tbody>';
+      f.rows.forEach(function (r) {
+        h += '<tr><td>' + esc(G.names[r.p]) + '</td><td><div class="cards">' + (r.cards.length ? r.cards.map(function (c) { return cardHTML(c, 'xs'); }).join('') : '없음') + '</div></td><td class="r">' + (r.sum > 0 ? '+' : '') + r.sum + '</td><td class="r"><b>' + r.old + ' → ' + r.nw + '</b>' + (r.clamped ? '<br><small>0 아래로는 못 감</small>' : '') + '</td></tr>';
+      });
+      h += '</tbody></table>';
+      if (f.msg) h += '<div class="explain">' + f.msg + '</div>';
+      if (f.next) h += '<div class="nextbar"><button class="btn red" id="next-round">' + f.next + '</button></div>';
+      el.innerHTML = h; return;
+    }
+    if (f.mode === 'idle') { el.innerHTML = '<p class="state">' + (f.msg || '') + '</p>'; return; }
+    var lead = G.leadSuit !== null ? suitChip(G.leadSuit) : (G.plays.length ? '<span class="leadchip">리드 무늬 미정 (광대 선)</span>' : '');
+    h += '<div class="state">' + (f.state || '') + (lead ? ' &nbsp;' + lead : '') + '</div>';
+    h += '<div class="plays">';
+    G.plays.forEach(function (pl, i) {
+      h += '<div class="play' + (f.win === pl.p ? ' win' : '') + (i === G.newPlay ? ' enter' : '') + '">' + cardHTML(pl.c, 'md') + '<span class="who">' + esc(G.names[pl.p]) + (i === 0 ? ' (선)' : '') + '</span></div>';
+    });
+    if (!G.plays.length) h += '<div style="align-self:center;opacity:.7;font-size:13px">' + (G.phase === 'playing' ? esc(jo(G.names[G.turn], '이', '가')) + ' 선을 잡습니다.' : '') + '</div>';
+    h += '</div>';
+    if (f.explain) h += '<div class="explain">' + f.explain + '</div>';
+    if (f.hint) h += '<div class="hint">' + f.hint + '</div>';
+    el.innerHTML = h;
+  }
+  function renderHand() {
+    var el = $('#myhand'), hand = sortHand(G.hands[0] || []);
+    var legal = G.humanTurn ? E.legalPlays(G.hands[0], G.leadSuit) : [];
+    el.innerHTML = hand.map(function (c) {
+      var ok = G.humanTurn && legal.indexOf(c) >= 0;
+      return '<button type="button" class="cbtn ' + (ok ? 'can' : (G.humanTurn ? 'dim' : '')) + '" data-id="' + c + '" ' + (ok ? '' : 'disabled') + ' aria-label="' + cardName(c) + (ok ? ' 내기' : (G.humanTurn ? ' (낼 수 없음)' : '')) + '">' + cardHTML(c, 'md') + '</button>';
+    }).join('');
+  }
+  function humanHint() {
+    var h = G.hands[0];
+    if (!G.plays.length) return '당신이 선입니다. 아무 카드나 낼 수 있습니다.';
+    if (G.leadSuit === null) return '리드 무늬가 아직 정해지지 않았습니다. 아무 카드나 낼 수 있고, 일반 카드를 내면 그 무늬가 리드 무늬가 됩니다.';
+    var has = h.some(function (c) { return c < 48 && E.suitOf(c) === G.leadSuit; });
+    if (has) return '<b>' + suitName(G.leadSuit) + '</b> 카드를 따라내야 합니다. 광대 카드는 언제든 낼 수 있습니다.';
+    return suitName(G.leadSuit) + ' 카드가 없습니다. 아무 카드나 낼 수 있습니다.';
+  }
+  function addLog(t) { G.log.unshift(t); $('#log').innerHTML = G.log.slice(0, 40).map(function (x) { return '<li>' + x + '</li>'; }).join(''); }
+  function openTower() { var t = $('#towerbox'); if (t) { t.open = true; if (window.innerWidth <= 880 && t.scrollIntoView) t.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } }
+
+  /* ============ 게임 진행 ============ */
+  function humanPick() {
+    return new Promise(function (res, rej) {
+      pendingReject = rej;
+      $('#myhand').onclick = function (e) {
+        var b = e.target.closest('.cbtn'); if (!b || b.disabled) return;
+        var id = +b.dataset.id;
+        $('#myhand').onclick = null; pendingReject = null;
+        res(id);
+      };
+    });
+  }
+  function viewFor(p) {
+    return {
+      n: G.n, me: p, hand: G.hands[p].slice(), leadSuit: G.leadSuit, plays: G.plays.map(function (x) { return { p: x.p, c: x.c }; }),
+      playedIds: G.seen.slice(), voids: G.voids, handCounts: G.hands.map(function (h) { return h.length; }),
+      areas: G.areas.map(function (a) { return a.slice(); }), markers: G.markers.slice()
+    };
+  }
+  function commitPlay(p, c) {
+    E.updateVoids(G.voids, p, c, G.leadSuit);
+    var hand = G.hands[p]; hand.splice(hand.indexOf(c), 1);
+    G.plays.push({ p: p, c: c }); G.seen.push(c);
+    G.leadSuit = E.leadSuitAfter(G.leadSuit, c);
+    G.newPlay = G.plays.length - 1;
+  }
+  function trickExplain(r) {
+    var plays = G.plays, ls = r.leadSuit;
+    var lead = plays.filter(function (x) { return x.c >= 48 || E.suitOf(x.c) === ls; }).sort(function (a, b) { return E.valOf(b.c) - E.valOf(a.c); });
+    var who = '<b>' + esc(pname(r.winner)) + '</b>';
+    var whoGa = '<b>' + esc(jo(pname(r.winner), '이', '가')) + '</b>';
+    var t;
+    if (lead.length === 1) t = '리드 무늬(' + suitName(ls) + ') 카드가 <b>' + cardName(lead[0].c) + '</b> 한 장뿐이라 ' + whoGa + ' 트릭을 이겼습니다.';
+    else t = '리드 무늬(' + suitName(ls) + ', 광대 포함)를 높은 순으로 보면 ' + lead.map(function (x) { return cardName(x.c); }).join(' › ') + '. 두 번째로 높은 카드(<b>' + cardName(r.winCard) + '</b>)를 낸 ' + who + ' 승리!';
+    t += '<br>획득: ' + r.taken.map(function (c) { return '<b>' + cardName(c) + '</b>'; }).join(', ');
+    if (r.discarded.length) t += ' · 버림: ' + r.discarded.map(cardName).join(', ');
+    return t;
+  }
+
+  async function runGame(gid) {
+    for (;;) {
+      await playRound(gid);
+      var over = await roundEnd(gid);
+      if (over) return;
+    }
+  }
+
+  async function playRound(gid) {
+    var n = G.n, d = E.deal(n, G.rng);
+    G.round++; G.hands = d.hands; G.aside = d.aside;
+    G.areas = Array.from({ length: n }, function () { return []; });
+    G.seen = []; G.voids = Array.from({ length: n }, function () { return {}; });
+    G.phase = 'playing'; G.plays = []; G.leadSuit = null; G.fx = { fresh: {}, gone: {} };
+    G.turn = G.leader; G.trickLead = G.leader; G.trickNo = 0; G.humanTurn = false; G.thinking = -1;
+    G.felt = { mode: 'idle', msg: '라운드 ' + G.round + ' 시작 · 카드를 나눴습니다' + (G.aside.length ? ' (남은 ' + G.aside.length + '장은 뒷면으로 치워 둠)' : '') + '. 선: <b>' + esc(pname(G.leader)) + '</b>' };
+    addLog('라운드 ' + G.round + ' 시작 — 선: ' + esc(pname(G.leader)));
+    for (var p = 0; p < n; p++) renderArea(p);
+    renderSeats(); renderBoard(); renderRoundInfo(); renderFelt(); renderHand(); refreshGhosts();
+    await wait(1400); chk(gid);
+    var nt = E.handSize(n);
+    for (var t = 0; t < nt; t++) {
+      G.plays = []; G.leadSuit = null; G.trickNo = t + 1; G.trickLead = G.turn; G.newPlay = -1;
+      G.felt = { mode: 'trick', state: '트릭 ' + (t + 1) + ' / ' + nt };
+      renderRoundInfo();
+      for (var k = 0; k < n; k++) {
+        var pl = G.turn, card;
+        G.felt.win = null;
+        if (pl === 0) {
+          G.humanTurn = true; G.felt.hint = humanHint(); renderSeats(); renderHand(); renderFelt();
+          card = await humanPick(); chk(gid);
+          G.humanTurn = false; G.felt.hint = '';
+        } else {
+          G.thinking = pl; G.felt.hint = ''; renderSeats(); renderHand(); renderFelt();
+          await wait(450 + Math.random() * 450); chk(gid);
+          card = E.chooseCard(viewFor(pl), G.level, G.rng);
+          G.thinking = -1;
+        }
+        commitPlay(pl, card);
+        G.turn = (pl + 1) % n;
+        G.humanTurn = false;
+        renderHand(); renderSeats(); renderFelt(); renderBoard();
+        if (k < n - 1) await wait(300); chk(gid);
+      }
+      // 트릭 판정
+      var r = E.resolveTrick(G.plays, G.leadSuit);
+      G.felt.win = r.winner; G.felt.explain = trickExplain(r); G.felt.hint = ''; G.turn = r.winner; G.newPlay = -1;
+      G.thinking = -1; renderFelt(); renderSeats();
+      await wait(2300); chk(gid);
+      var add = E.addToArea(G.areas[r.winner], r.taken);
+      var kept = add.area, removed = add.removed;
+      G.areas[r.winner] = kept;
+      G.fx = { fresh: {}, gone: {} };
+      G.fx.fresh[r.winner] = r.taken.filter(function (c) { return kept.indexOf(c) >= 0; });
+      G.fx.gone[r.winner] = removed;
+      addLog(esc(pname(r.winner)) + ' — ' + cardName(r.winCard) + '로 트릭 승리, 획득 ' + r.taken.map(cardName).join(', ') + (removed.length ? ' · <b>중복 제거</b> ' + removed.map(cardName).join(', ') : ''));
+      if (removed.length) G.felt.explain += '<br>점수 영역 <b>중복 제거</b>: ' + removed.map(cardName).join(', ') + ' 버림';
+      renderArea(r.winner); renderSeats(); renderBoard(); refreshGhosts(); renderFelt();
+      await wait(removed.length ? 1900 : 1100); chk(gid);
+      G.fx = { fresh: {}, gone: {} }; renderArea(r.winner);
+      G.plays = []; G.leadSuit = null;
+      G.felt = { mode: 'trick', state: '트릭 ' + (t + 1) + ' 종료 · 다음 선: <b>' + esc(pname(r.winner)) + '</b>' };
+      renderFelt(); renderSeats();
+    }
+  }
+
+  async function roundEnd(gid) {
+    var n = G.n, old = G.markers.slice(), sums = G.areas.map(E.areaSum);
+    var nw = old.map(function (m, p) { return E.applyRoundScore(m, sums[p]); });
+    G.phase = 'scoring'; G.ghost = new Array(n).fill(null); layoutMarkers();
+    var rows = [];
+    for (var p = 0; p < n; p++) rows.push({ p: p, cards: G.areas[p].slice().sort(function (a, b) { return E.valOf(a) - E.valOf(b); }), sum: sums[p], old: old[p], nw: nw[p], clamped: old[p] + sums[p] < 0 });
+    G.felt = { mode: 'roundEnd', rows: rows, msg: '각자 점수 영역의 숫자를 모두 더한 만큼 점수 마커를 움직입니다.' };
+    G.humanTurn = false; G.thinking = -1; G.trickLead = -1;
+    renderFelt(); renderSeats(); renderHand(); renderRoundInfo(); openTower();
+    addLog('라운드 ' + G.round + ' 종료 — ' + rows.map(function (r) { return esc(pname(r.p)) + ' ' + (r.sum > 0 ? '+' : '') + r.sum + ' (' + r.old + '→' + r.nw + ')'; }).join(', '));
+    await wait(1500); chk(gid);
+    await Promise.all(rows.map(function (r) { return hop(r.p, r.old, r.nw, gid); })); chk(gid);
+    G.markers = nw; renderBoard(); renderSeats();
+    var res = E.finalResult(nw);
+    if (res.over) {
+      await wait(1200); chk(gid);
+      showOver(res);
+      return true;
+    }
+    var nl = E.nextLeader(nw, G.rng);
+    G.leader = nl;
+    G.felt.msg = '40점을 초과한 플레이어가 없으므로 다음 라운드로 넘어갑니다. 점수가 가장 낮은 <b>' + esc(pname(nl)) + '</b> 플레이어가 다음 라운드의 첫 선입니다.';
+    G.felt.next = '라운드 ' + (G.round + 1) + ' 시작';
+    renderFelt();
+    await new Promise(function (res2, rej2) {
+      pendingReject = rej2;
+      $('#next-round').onclick = function () { pendingReject = null; res2(); };
+    });
+    chk(gid);
+    return false;
+  }
+
+  async function hop(p, from, to, gid) {
+    var target = Math.min(to, 40), pos = from, steps = Math.abs(target - from);
+    var dly = Math.max(45, Math.min(150, 1500 / Math.max(steps, 1))) * sp();
+    var dir = target >= from ? 1 : -1;
+    while (pos !== target) {
+      pos += dir; G.disp[p] = pos; layoutMarkers();
+      await sleep(dly); chk(gid);
+      while (paused) await sleep(150);
+    }
+    if (to > 40) {
+      await sleep(500 * sp()); chk(gid);
+      var mk = $('#mk' + p); mk.classList.add('falling', 'fell');
+      G.disp[p] = 'fall'; layoutMarkers();
+      await sleep(1000); chk(gid);
+    }
+  }
+
+  function showOver(res) {
+    var m = $('#over');
+    var n = G.n, scores = G.markers;
+    var order = scores.map(function (s, p) { return p; }).sort(function (a, b) { return (scores[a] > 40) - (scores[b] > 40) || scores[b] - scores[a]; });
+    var names = res.winners.map(function (p) { return '<b>' + esc(pname(p)) + '</b>'; }).join(', ');
+    var why;
+    if (res.mode === 'nobody') why = '남은 플레이어의 최고점이 모두 동점으로 탈락하여 <b>승자가 없습니다</b>.';
+    else if (res.mode === 'allFell') why = '모든 플레이어가 40점을 초과해 <b>가장 높은 점수</b>의 플레이어가 승리합니다' + (res.winners.length > 1 ? ' (동점은 룰북에 규정이 없어 공동 승리로 표시)' : '') + '.';
+    else if (res.mode === 'tie') why = '최고점 동점 플레이어(' + res.tieEliminated.map(function (p) { return esc(pname(p)); }).join(', ') + ')는 탈락하고, 다음으로 높은 점수의 플레이어가 승리합니다.';
+    else why = '40점을 초과한 플레이어(' + res.fallen.map(function (p) { return esc(pname(p)); }).join(', ') + ')는 추락했고, 남은 플레이어 중 <b>가장 높은 점수(40 이하)</b>가 승리합니다.';
+    var youWin = res.winners.indexOf(0) >= 0;
+    var title = !res.winners.length ? '승자 없음' : (youWin ? '승리!' : '패배');
+    m.innerHTML = '<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ov-h"><h2 id="ov-h">' + title + '</h2>' +
+      '<p style="margin-top:6px">' + (res.winners.length ? '우승: ' + names : '') + '</p><p style="font-size:13.5px;margin-top:6px">' + why + '</p>' +
+      '<div class="final">' + order.map(function (p) {
+        var w = res.winners.indexOf(p) >= 0, fell = scores[p] > 40;
+        return '<div class="prow' + (w ? ' win' : '') + '"><span class="tokdot">' + pawnSVG(PCOL[p], pname(p).charAt(0)) + '</span><span class="nm">' + esc(pname(p)) + (w ? ' · 우승' : '') + (fell ? ' · 추락' : '') + (res.tieEliminated.indexOf(p) >= 0 ? ' · 동점 탈락' : '') + '</span><span class="sc">' + scores[p] + '</span></div>';
+      }).join('') + '</div>' +
+      '<div class="tools" style="justify-content:center"><button class="btn red" id="again">같은 설정으로 다시 하기</button><button class="btn ghost" id="tosetup">설정 바꾸기</button></div></div>';
+    m.hidden = false;
+    $('#again').onclick = function () { m.hidden = true; startGame(); };
+    $('#tosetup').onclick = function () { m.hidden = true; renderSetup(); };
+    $('#again').focus();
+  }
+
+  /* ============ 규칙 서랍 ============ */
+  var curTab = 'summary';
+  function openRef(tab) {
+    if (tab) curTab = tab;
+    $('#veil').hidden = false; $('#drawer').hidden = false;
+    paused = !!G && G.phase !== 'over';
+    renderTabs();
+    $('#drawer .dbody').scrollTop = 0;
+    $('#close-ref').focus();
+  }
+  function closeRef() { $('#veil').hidden = true; $('#drawer').hidden = true; paused = false; }
+  function renderTabs() {
+    $('#tabs').innerHTML = TABS.map(function (t) { return '<button type="button" role="tab" data-t="' + t[0] + '" aria-selected="' + (t[0] === curTab) + '">' + t[1] + '</button>'; }).join('');
+    $('#dbody').innerHTML = REF[curTab]();
+    $('#dbody').scrollTop = 0;
+  }
+
+  /* ============ 초기화 ============ */
+  $('#tabs').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; curTab = b.dataset.t; renderTabs(); };
+  $('#open-ref-h').onclick = function () { openRef(); };
+  $('#close-ref').onclick = closeRef;
+  $('#veil').onclick = closeRef;
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('#drawer').hidden) closeRef(); });
+  $('#new-game').onclick = function () { $('#over').hidden = true; renderSetup(); };
+  renderSetup();
+})();
+
+</script>
+
+</body></html>
